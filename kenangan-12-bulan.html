@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12 Bulan Bersamamu - Memory Recap</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* ===== RESET & GENERAL STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ocean-dark: #1a5f7a;
+            --ocean-medium: #2a8fa3;
+            --ocean-light: #4db8d5;
+            --ocean-pale: #a8e0f0;
+            --sand: #f5e6d3;
+            --cream: #fef9f3;
+            --gold: #d4af37;
+            --coral: #ff9a76;
+            --coral-light: #ffb8a3;
+            --text-dark: #2c3e50;
+            --text-light: #5d6d7b;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #e8f4f8 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER SECTION ===== */
+        .header {
+            background: linear-gradient(135deg, var(--ocean-dark) 0%, var(--ocean-medium) 50%, var(--ocean-light) 100%);
+            color: white;
+            padding: 60px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,50 Q300,30 600,50 T1200,50 L1200,120 L0,120 Z" fill="%23fef9f3" opacity="0.3"/></svg>') repeat-x;
+            background-size: 600px 100px;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 8vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header-subtitle {
+            font-size: 1.1rem;
+            font-weight: 300;
+            opacity: 0.95;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .celebrate-btn {
+            background: linear-gradient(135deg, var(--coral) 0%, var(--gold) 100%);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .celebrate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        .celebrate-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* ===== TIMELINE SECTION ===== */
+        .timeline-section {
+            max-width: 1200px;
+            margin: -40px auto 60px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .timeline-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--ocean-dark);
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .timeline-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--coral) 0%, var(--gold) 50%, var(--coral) 100%);
+            border-radius: 2px;
+        }
+
+        .months-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        /* ===== MONTH CARD STYLES ===== */
+        .month-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(42, 143, 163, 0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--ocean-light);
+        }
+
+        .month-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 35px rgba(42, 143, 163, 0.25);
+        }
+
+        .month-header {
+            background: linear-gradient(135deg, var(--ocean-light) 0%, var(--ocean-pale) 100%);
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .month-header::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 2rem;
+            opacity: 0.3;
+        }
+
+        .month-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--ocean-dark);
+            margin-bottom: 5px;
+        }
+
+        .month-name {
+            font-size: 1rem;
+            color: white;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* Month-specific icons and styling */
+        .month-card:nth-child(1) .month-header::before { content: '🐚'; }
+        .month-card:nth-child(2) .month-header::before { content: '🌊'; }
+        .month-card:nth-child(3) .month-header::before { content: '⭐'; }
+        .month-card:nth-child(4) .month-header::before { content: '🦀'; }
+        .month-card:nth-child(5) .month-header::before { content: '🐠'; }
+        .month-card:nth-child(6) .month-header::before { content: '🌺'; }
+        .month-card:nth-child(7) .month-header::before { content: '🌴'; }
+        .month-card:nth-child(8) .month-header::before { content: '🦑'; }
+        .month-card:nth-child(9) .month-header::before { content: '🪼'; }
+        .month-card:nth-child(10) .month-header::before { content: '🐚'; }
+        .month-card:nth-child(11) .month-header::before { content: '❄️'; }
+        .month-card:nth-child(12) .month-header::before { content: '✨'; }
+
+        /* ===== PHOTO GALLERY STYLES ===== */
+        .photo-gallery {
+            position: relative;
+            height: 200px;
+            background: var(--sand);
+            overflow: hidden;
+        }
+
+        .gallery-slider {
+            display: flex;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--sand) 0%, var(--cream) 100%);
+        }
+
+        .gallery-slide img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-slide img:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-controls {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 5;
+        }
+
+        .gallery-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .gallery-dot.active {
+            background: var(--gold);
+        }
+
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(212, 175, 55, 0.8);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            z-index: 4;
+        }
+
+        .gallery-nav:hover {
+            background: var(--gold);
+        }
+
+        .gallery-nav.prev {
+            left: 8px;
+        }
+
+        .gallery-nav.next {
+            right: 8px;
+        }
+
+        /* ===== MONTH CONTENT STYLES ===== */
+        .month-content {
+            padding: 25px;
+        }
+
+        .month-title {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            color: var(--ocean-dark);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .month-story {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.7;
+            background: rgba(168, 224, 240, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid var(--coral);
+            min-height: 80px;
+        }
+
+        /* ===== FLOATING AUDIO PLAYER ===== */
+        .audio-player {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.2);
+            width: 300px;
+            z-index: 100;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .player-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .player-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--ocean-medium) 0%, var(--ocean-light) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .player-info {
+            flex: 1;
+        }
+
+        .player-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--ocean-dark);
+            margin-bottom: 3px;
+        }
+
+        .player-artist {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .player-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            justify-content: center;
+        }
+
+        .player-btn {
+            background: var(--ocean-light);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            font-size: 1rem;
+        }
+
+        .player-btn:hover {
+            background: var(--ocean-medium);
+        }
+
+        .player-btn.play-pause {
+            background: var(--coral);
+            width: 45px;
+            height: 45px;
+            font-size: 1.2rem;
+        }
+
+        .player-btn.play-pause:hover {
+            background: var(--coral-light);
+        }
+
+        .player-progress {
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--coral) 0%, var(--gold) 100%);
+            border-radius: 2px;
+            width: 0%;
+        }
+
+        .player-time {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .volume-control input {
+            flex: 1;
+            height: 4px;
+            accent-color: var(--coral);
+            cursor: pointer;
+        }
+
+        .close-player {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .close-player:hover {
+            color: var(--ocean-dark);
+        }
+
+        /* ===== TREASURE CHEST SECTION ===== */
+        .treasure-section {
+            max-width: 800px;
+            margin: 80px auto 60px;
+            padding: 0 20px;
+        }
+
+        .treasure-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--ocean-dark);
+            margin-bottom: 40px;
+        }
+
+        .treasure-container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(42, 143, 163, 0.2);
+            text-align: center;
+        }
+
+        .treasure-chest {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .treasure-chest:hover {
+            transform: scale(1.1) rotateZ(-5deg);
+        }
+
+        .treasure-locked {
+            color: var(--ocean-dark);
+        }
+
+        .treasure-unlocked {
+            color: var(--gold);
+        }
+
+        .treasure-prompt {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .pin-input-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .pin-input {
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            text-align: center;
+            border: 2px solid var(--ocean-light);
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--ocean-dark);
+            transition: border-color 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .pin-input:focus {
+            outline: none;
+            border-color: var(--coral);
+            box-shadow: 0 0 0 3px rgba(255, 154, 118, 0.1);
+        }
+
+        .pin-input.error {
+            border-color: #e74c3c;
+            animation: shake 0.4s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .unlock-btn {
+            background: linear-gradient(135deg, var(--ocean-medium) 0%, var(--ocean-light) 100%);
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(42, 143, 163, 0.3);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .unlock-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(42, 143, 163, 0.5);
+        }
+
+        .treasure-message {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(255, 154, 118, 0.1) 100%);
+            border-radius: 12px;
+            border-left: 4px solid var(--gold);
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .treasure-message.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .treasure-message-title {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            color: var(--ocean-dark);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .treasure-message-text {
+            font-size: 1rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--ocean-dark);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 80px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .header {
+                padding: 40px 20px 60px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .timeline-title {
+                font-size: 1.8rem;
+            }
+
+            .months-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .audio-player {
+                width: calc(100% - 40px);
+                bottom: 20px;
+                right: 20px;
+                left: 20px;
+            }
+
+            .treasure-container {
+                padding: 30px 20px;
+            }
+
+            .treasure-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .month-card {
+                border-top-width: 3px;
+            }
+
+            .pin-input {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+
+            .audio-player {
+                padding: 15px;
+            }
+
+            .player-header {
+                gap: 8px;
+            }
+
+            .player-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* ===== LIGHTBOX STYLES ===== */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+        }
+
+        .lightbox-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .lightbox-close:hover {
+            color: var(--coral);
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER & INTRO ===== -->
+    <header class="header">
+        <div class="header-content">
+            <!-- EDIT DI SINI: Ubah judul utama -->
+            <h1>✨ 12 Bulan Bersamamu ✨</h1>
+            <!-- EDIT DI SINI: Ubah subjudul -->
+            <p class="header-subtitle">Perjalanan Indah Selama 12 Bulan Penuh Kenangan Manis</p>
+            <button class="celebrate-btn" onclick="triggerCelebration()">🎉 Rayakan 12 Bulan Kami! 🎉</button>
+        </div>
+    </header>
+
+    <!-- ===== TIMELINE SECTION ===== -->
+    <section class="timeline-section">
+        <h2 class="timeline-title">Linimasa Kenangan</h2>
+        
+        <div class="months-grid">
+            <!-- ===== BULAN 1: JANUARI ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">01</div>
+                    <!-- EDIT DI SINI: Ubah nama bulan -->
+                    <div class="month-name">JANUARI</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-1">
+                        <!-- EDIT DI SINI: Ganti src dengan path foto Anda (format: "foto/januari-1.jpg") -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Januari+1" alt="Foto Januari" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Januari+2" alt="Foto Januari" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Januari+3" alt="Foto Januari" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-1')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-1')">❯</button>
+                    <div class="gallery-controls" id="dots-1">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-1', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-1', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-1', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <!-- EDIT DI SINI: Ubah judul momen bulan ini -->
+                    <div class="month-title">Awal Tahun Baru</div>
+                    <!-- EDIT DI SINI: Ubah cerita/deskripsi bulan ini -->
+                    <div class="month-story">
+                        Cerita indah dimulai di awal tahun. Tuliskan momen spesial, kejadian berkesan, atau pesan manis yang ingin Anda kenang dari bulan Januari.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 2: FEBRUARI ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">02</div>
+                    <div class="month-name">FEBRUARI</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-2">
+                        <!-- EDIT DI SINI: Ganti foto February -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Februari+1" alt="Foto Februari" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Februari+2" alt="Foto Februari" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Februari+3" alt="Foto Februari" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-2')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-2')">❯</button>
+                    <div class="gallery-controls" id="dots-2">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-2', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-2', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-2', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Bulan Kasih Sayang</div>
+                    <div class="month-story">
+                        Bulan cinta tiba. Bagikan cerita spesial, kejutan indah, atau momen-momen berharga dari bulan Februari.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 3: MARET ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">03</div>
+                    <div class="month-name">MARET</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-3">
+                        <!-- EDIT DI SINI: Ganti foto Maret -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Maret+1" alt="Foto Maret" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Maret+2" alt="Foto Maret" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Maret+3" alt="Foto Maret" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-3')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-3')">❯</button>
+                    <div class="gallery-controls" id="dots-3">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-3', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-3', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-3', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Musim Baru Tiba</div>
+                    <div class="month-story">
+                        Maret membawa energi baru. Ceritakan petualangan, perjalanan, atau pencapaian istimewa Anda bulan ini.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 4: APRIL ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">04</div>
+                    <div class="month-name">APRIL</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-4">
+                        <!-- EDIT DI SINI: Ganti foto April -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=April+1" alt="Foto April" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=April+2" alt="Foto April" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=April+3" alt="Foto April" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-4')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-4')">❯</button>
+                    <div class="gallery-controls" id="dots-4">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-4', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-4', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-4', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Bulan Ceria</div>
+                    <div class="month-story">
+                        Kegembiraan mekar di setiap hari April. Bagikan tawa, keseruan, dan momen-momen yang membuat Anda tersenyum.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 5: MEI ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">05</div>
+                    <div class="month-name">MEI</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-5">
+                        <!-- EDIT DI SINI: Ganti foto Mei -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Mei+1" alt="Foto Mei" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Mei+2" alt="Foto Mei" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Mei+3" alt="Foto Mei" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-5')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-5')">❯</button>
+                    <div class="gallery-controls" id="dots-5">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-5', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-5', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-5', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Pertengahan Tahun Indah</div>
+                    <div class="month-story">
+                        Mei membawa kesegaran dan harapan baru. Catat momen spesial dan kejutan indah yang terjadi di bulan ini.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 6: JUNI ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">06</div>
+                    <div class="month-name">JUNI</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-6">
+                        <!-- EDIT DI SINI: Ganti foto Juni -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Juni+1" alt="Foto Juni" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Juni+2" alt="Foto Juni" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Juni+3" alt="Foto Juni" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-6')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-6')">❯</button>
+                    <div class="gallery-controls" id="dots-6">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-6', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-6', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-6', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Musim Panas Cerah</div>
+                    <div class="month-story">
+                        Juni hadir dengan kehangatan dan keindahan alam. Bagikan petualangan musim panas dan momen-momen berharga bersama orang terkasih.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 7: JULI ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">07</div>
+                    <div class="month-name">JULI</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-7">
+                        <!-- EDIT DI SINI: Ganti foto Juli -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Juli+1" alt="Foto Juli" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Juli+2" alt="Foto Juli" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Juli+3" alt="Foto Juli" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-7')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-7')">❯</button>
+                    <div class="gallery-controls" id="dots-7">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-7', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-7', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-7', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Bulan Penuh Warna</div>
+                    <div class="month-story">
+                        Juli membawa kegembiraan dan petualangan. Ceritakan liburan, perjalanan, atau kejutan indah yang membuat bulan ini berkesan.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 8: AGUSTUS ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">08</div>
+                    <div class="month-name">AGUSTUS</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-8">
+                        <!-- EDIT DI SINI: Ganti foto Agustus -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Agustus+1" alt="Foto Agustus" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Agustus+2" alt="Foto Agustus" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Agustus+3" alt="Foto Agustus" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-8')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-8')">❯</button>
+                    <div class="gallery-controls" id="dots-8">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-8', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-8', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-8', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Akhir Musim Panas</div>
+                    <div class="month-story">
+                        Agustus membawa kehangatan terakhir musim. Bagikan petualangan, keseruan, dan moment-moment tak terlupakan bersama orang-orang terkasih.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 9: SEPTEMBER ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">09</div>
+                    <div class="month-name">SEPTEMBER</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-9">
+                        <!-- EDIT DI SINI: Ganti foto September -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=September+1" alt="Foto September" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=September+2" alt="Foto September" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=September+3" alt="Foto September" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-9')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-9')">❯</button>
+                    <div class="gallery-controls" id="dots-9">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-9', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-9', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-9', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Transisi Menjelang Akhir Tahun</div>
+                    <div class="month-story">
+                        September membawa persiapan untuk kesuksesan baru. Catat pencapaian, impian, dan harapan indah yang terus Anda kejar.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 10: OKTOBER ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">10</div>
+                    <div class="month-name">OKTOBER</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-10">
+                        <!-- EDIT DI SINI: Ganti foto Oktober -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Oktober+1" alt="Foto Oktober" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Oktober+2" alt="Foto Oktober" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Oktober+3" alt="Foto Oktober" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-10')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-10')">❯</button>
+                    <div class="gallery-controls" id="dots-10">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-10', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-10', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-10', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Musim Gugur Tiba</div>
+                    <div class="month-story">
+                        Oktober membawa perubahan dan keindahan alam yang menakjubkan. Bagikan momen-momen indah, refleksi, dan rencana spesial di bulan ini.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 11: NOVEMBER ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">11</div>
+                    <div class="month-name">NOVEMBER</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-11">
+                        <!-- EDIT DI SINI: Ganti foto November -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=November+1" alt="Foto November" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=November+2" alt="Foto November" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=November+3" alt="Foto November" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-11')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-11')">❯</button>
+                    <div class="gallery-controls" id="dots-11">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-11', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-11', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-11', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Bulan Syukuran</div>
+                    <div class="month-story">
+                        November adalah waktu untuk berterima kasih. Catat hal-hal yang Anda syukuri, orang-orang terkasih, dan momen-momen berharga yang telah dialami.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 12: DESEMBER ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">12</div>
+                    <div class="month-name">DESEMBER</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-12">
+                        <!-- EDIT DI SINI: Ganti foto Desember -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Desember+1" alt="Foto Desember" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Desember+2" alt="Foto Desember" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Desember+3" alt="Foto Desember" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-12')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-12')">❯</button>
+                    <div class="gallery-controls" id="dots-12">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-12', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-12', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-12', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Penutup Tahun Emas</div>
+                    <div class="month-story">
+                        Desember membawa penutupan indah untuk 12 bulan yang luar biasa. Bagikan pencapaian, kebahagiaan, dan harapan untuk tahun yang akan datang.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TREASURE CHEST SECTION ===== -->
+    <section class="treasure-section">
+        <h2 class="treasure-title">🎁 Peti Harta Karun Rahasia 🎁</h2>
+        <div class="treasure-container">
+            <div class="treasure-chest locked" id="treasureChest" onclick="toggleTreasureMode()">🎁</div>
+            <p class="treasure-prompt">Masukkan PIN 4 digit untuk membuka pesan spesial akhir tahun:</p>
+            
+            <div class="pin-input-group" id="pinInputGroup">
+                <input type="password" class="pin-input" id="pin1" maxlength="1" oninput="moveFocus(this, 'pin2')" onkeydown="handlePinKeydown(event, 'pin1')">
+                <input type="password" class="pin-input" id="pin2" maxlength="1" oninput="moveFocus(this, 'pin3')" onkeydown="handlePinKeydown(event, 'pin2')">
+                <input type="password" class="pin-input" id="pin3" maxlength="1" oninput="moveFocus(this, 'pin4')" onkeydown="handlePinKeydown(event, 'pin3')">
+                <input type="password" class="pin-input" id="pin4" maxlength="1" oninput="checkPinComplete()" onkeydown="handlePinKeydown(event, 'pin4')">
+            </div>
+
+            <button class="unlock-btn" onclick="unlockTreasure()">Buka Peti Rahasia</button>
+
+            <!-- EDIT DI SINI: Ubah PIN (default: 1234) dan pesan akhir tahun -->
+            <div class="treasure-message" id="treasureMessage">
+                <div class="treasure-message-title">Pesan Spesial Akhir Tahun ✨</div>
+                <div class="treasure-message-text">
+                    Terima kasih telah menemani kami dalam perjalanan indah selama 12 bulan ini. Setiap momen, setiap tawa, dan setiap kenangan yang kita bagikan menjadi harta karun yang paling berharga. Semoga tahun depan membawa lebih banyak kebahagiaan, cinta, dan momen-momen spesial yang akan kita kenang selamanya. Dengan cinta dan penuh harapan, kita memasuki petualangan baru bersama. 💝
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== AUDIO PLAYER ===== -->
+    <div class="audio-player">
+        <button class="close-player" onclick="togglePlayer()">✕</button>
+        <div class="player-header">
+            <div class="player-icon">
+                <i class="fas fa-music"></i>
+            </div>
+            <div class="player-info">
+                <!-- EDIT DI SINI: Ubah nama lagu -->
+                <div class="player-title">Lagu Kenangan</div>
+                <!-- EDIT DI SINI: Ubah nama artis -->
+                <div class="player-artist">Artis Favorit</div>
+            </div>
+        </div>
+
+        <div class="player-controls">
+            <button class="player-btn" onclick="previousTrack()">
+                <i class="fas fa-step-backward"></i>
+            </button>
+            <button class="player-btn play-pause" onclick="togglePlay()" id="playPauseBtn">
+                <i class="fas fa-play"></i>
+            </button>
+            <button class="player-btn" onclick="nextTrack()">
+                <i class="fas fa-step-forward"></i>
+            </button>
+        </div>
+
+        <div class="player-progress">
+            <div class="progress-bar" onclick="seekAudio(event)">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="player-time">
+            <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+        </div>
+
+        <div class="volume-control">
+            <i class="fas fa-volume-down" style="color: var(--ocean-medium); font-size: 0.9rem;"></i>
+            <input type="range" id="volumeControl" min="0" max="100" value="70" oninput="changeVolume(this.value)">
+            <i class="fas fa-volume-up" style="color: var(--ocean-medium); font-size: 0.9rem;"></i>
+        </div>
+
+        <!-- EDIT DI SINI: Ganti src dengan path file MP3 Anda (format: "audio/lagu-kenangan.mp3") -->
+        <audio id="audioPlayer" style="display: none;">
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- ===== LIGHTBOX ===== -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+            <img class="lightbox-img" id="lightboxImg" src="" alt="Foto diperbesar">
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>&copy; 2024 12 Bulan Bersamamu. Dibuat dengan ❤️ untuk merayakan cinta dan kenangan indah.</p>
+    </footer>
+
+    <script>
+        // ========== GALLERY FUNCTIONS ==========
+        function initializeGalleries() {
+            for (let i = 1; i <= 12; i++) {
+                updateGalleryDisplay(`gallery-${i}`);
+            }
+        }
+
+        function updateGalleryDisplay(galleryId) {
+            const slider = document.getElementById(galleryId);
+            const dots = document.getElementById(`dots-${galleryId.split('-')[1]}`);
+            const slides = slider.querySelectorAll('.gallery-slide');
+            const slideCount = slides.length;
+            const currentIndex = Array.from(slider.parentElement.children).indexOf(slider);
+            
+            let index = 0;
+            for (let slide of slides) {
+                slide.style.display = 'flex';
+            }
+        }
+
+        function nextSlide(galleryId) {
+            const slider = document.getElementById(galleryId);
+            const slides = slider.querySelectorAll('.gallery-slide');
+            const slideCount = slides.length;
+            
+            const computedStyle = window.getComputedStyle(slider);
+            const matrix = computedStyle.transform.match(/matrix\((.+)\)/);
+            const currentTranslate = matrix ? parseInt(matrix[1].split(', ')[4]) : 0;
+            const nextTranslate = currentTranslate - (100 / slideCount);
+            
+            const currentIndex = Math.round(Math.abs(currentTranslate) / (100 / slideCount));
+            const newIndex = (currentIndex + 1) % slideCount;
+            
+            slider.style.transform = `translateX(-${newIndex * 100}%)`;
+            updateDots(galleryId.split('-')[1], newIndex);
+        }
+
+        function prevSlide(galleryId) {
+            const slider = document.getElementById(galleryId);
+            const slides = slider.querySelectorAll('.gallery-slide');
+            const slideCount = slides.length;
+            
+            const computedStyle = window.getComputedStyle(slider);
+            const matrix = computedStyle.transform.match(/matrix\((.+)\)/);
+            const currentTranslate = matrix ? parseInt(matrix[1].split(', ')[4]) : 0;
+            
+            const currentIndex = Math.round(Math.abs(currentTranslate) / (100 / slideCount));
+            const newIndex = (currentIndex - 1 + slideCount) % slideCount;
+            
+            slider.style.transform = `translateX(-${newIndex * 100}%)`;
+            updateDots(galleryId.split('-')[1], newIndex);
+        }
+
+        function goToSlide(galleryId, index) {
+            const slider = document.getElementById(galleryId);
+            const slides = slider.querySelectorAll('.gallery-slide');
+            const slideCount = slides.length;
+            const validIndex = index % slideCount;
+            
+            slider.style.transform = `translateX(-${validIndex * 100}%)`;
+            updateDots(galleryId.split('-')[1], validIndex);
+        }
+
+        function updateDots(month, index) {
+            const dots = document.getElementById(`dots-${month}`).querySelectorAll('.gallery-dot');
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        // ========== LIGHTBOX FUNCTIONS ==========
+        function openLightbox(imgSrc) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            lightboxImg.src = imgSrc;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        // ========== TREASURE CHEST FUNCTIONS ==========
+        function moveFocus(current, nextId) {
+            if (current.value.length === 1) {
+                document.getElementById(nextId).focus();
+            }
+        }
+
+        function handlePinKeydown(event, currentId) {
+            if (event.key === 'Backspace') {
+                const currentInput = document.getElementById(currentId);
+                if (currentInput.value === '') {
+                    const prevId = ['pin1', 'pin2', 'pin3', 'pin4'][['pin1', 'pin2', 'pin3', 'pin4'].indexOf(currentId) - 1];
+                    if (prevId) {
+                        const prevInput = document.getElementById(prevId);
+                        prevInput.focus();
+                        prevInput.value = '';
+                    }
+                }
+            }
+        }
+
+        function checkPinComplete() {
+            const pin1 = document.getElementById('pin1').value;
+            const pin2 = document.getElementById('pin2').value;
+            const pin3 = document.getElementById('pin3').value;
+            const pin4 = document.getElementById('pin4').value;
+
+            if (pin1 && pin2 && pin3 && pin4) {
+                // Auto-check on complete
+            }
+        }
+
+        function unlockTreasure() {
+            const pin1 = document.getElementById('pin1').value;
+            const pin2 = document.getElementById('pin2').value;
+            const pin3 = document.getElementById('pin3').value;
+            const pin4 = document.getElementById('pin4').value;
+
+            const enteredPin = pin1 + pin2 + pin3 + pin4;
+            // EDIT DI SINI: Ubah PIN (default adalah 1234)
+            const correctPin = '1234';
+
+            if (enteredPin === correctPin) {
+                document.getElementById('treasureMessage').classList.add('show');
+                document.getElementById('pinInputGroup').style.display = 'none';
+                document.querySelector('.unlock-btn').style.display = 'none';
+                triggerCelebration();
+            } else {
+                // Error animation
+                const inputs = document.querySelectorAll('.pin-input');
+                inputs.forEach(input => {
+                    input.classList.add('error');
+                    setTimeout(() => input.classList.remove('error'), 400);
+                });
+                
+                // Clear inputs
+                document.getElementById('pin1').value = '';
+                document.getElementById('pin2').value = '';
+                document.getElementById('pin3').value = '';
+                document.getElementById('pin4').value = '';
+                document.getElementById('pin1').focus();
+            }
+        }
+
+        function toggleTreasureMode() {
+            const inputs = document.querySelectorAll('.pin-input');
+            inputs[0].focus();
+        }
+
+        // ========== AUDIO PLAYER FUNCTIONS ==========
+        const audio = document.getElementById('audioPlayer');
+        let isPlaying = false;
+        let currentTrackIndex = 0;
+
+        function togglePlay() {
+            const playPauseBtn = document.getElementById('playPauseBtn');
+            
+            if (audio.paused) {
+                audio.play();
+                isPlaying = true;
+                playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            } else {
+                audio.pause();
+                isPlaying = false;
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+            }
+        }
+
+        function changeVolume(value) {
+            audio.volume = value / 100;
+        }
+
+        function seekAudio(event) {
+            const progressBar = event.currentTarget;
+            const clickX = event.offsetX;
+            const width = progressBar.offsetWidth;
+            const duration = audio.duration;
+            
+            audio.currentTime = (clickX / width) * duration;
+        }
+
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return '0:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        audio.addEventListener('timeupdate', () => {
+            const currentTime = document.getElementById('currentTime');
+            const duration = document.getElementById('duration');
+            const progressFill = document.getElementById('progressFill');
+            
+            currentTime.textContent = formatTime(audio.currentTime);
+            duration.textContent = formatTime(audio.duration);
+            
+            if (audio.duration) {
+                progressFill.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+            }
+        });
+
+        function previousTrack() {
+            // Toggle play/pause or implement track list if needed
+            audio.currentTime = Math.max(0, audio.currentTime - 10);
+        }
+
+        function nextTrack() {
+            // Toggle play/pause or implement track list if needed
+            audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
+        }
+
+        function togglePlayer() {
+            const player = document.querySelector('.audio-player');
+            player.style.display = player.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // ========== CELEBRATION ANIMATION ==========
+        function triggerCelebration() {
+            // Create bubbles effect
+            createBubbles();
+            
+            // Trigger confetti
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#2a8fa3', '#ff9a76', '#d4af37', '#4db8d5'],
+                shapes: ['circle'],
+                gravity: 0.5,
+                scalar: 1.2,
+                drift: 0
+            });
+
+            setTimeout(() => {
+                confetti({
+                    particleCount: 50,
+                    spread: 180,
+                    origin: { y: 0.3 },
+                    colors: ['#2a8fa3', '#ff9a76', '#d4af37'],
+                    shapes: ['star'],
+                });
+            }, 200);
+        }
+
+        function createBubbles() {
+            for (let i = 0; i < 20; i++) {
+                const bubble = document.createElement('div');
+                bubble.style.cssText = `
+                    position: fixed;
+                    bottom: ${Math.random() * 20}px;
+                    left: ${Math.random() * 100}%;
+                    width: ${Math.random() * 30 + 10}px;
+                    height: ${bubble.style.width};
+                    background: radial-gradient(circle at 30% 30%, rgba(168, 224, 240, 0.8), rgba(42, 143, 163, 0.3));
+                    border-radius: 50%;
+                    pointer-events: none;
+                    animation: bubbleRise ${Math.random() * 3 + 2}s infinite ease-in;
+                    z-index: 50;
+                `;
+                document.body.appendChild(bubble);
+
+                setTimeout(() => bubble.remove(), 5000);
+            }
+        }
+
+        // Add bubble animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes bubbleRise {
+                0% {
+                    transform: translateY(0) translateX(0);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(-${window.innerHeight}px) translateX(${Math.random() * 100 - 50}px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            initializeGalleries();
+            document.getElementById('volumeControl').value = 70;
+            audio.volume = 0.7;
+        });
+    </script>
+</body>
+</html>

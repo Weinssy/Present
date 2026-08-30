@@ -108,7 +108,7 @@ const pinInput = document.getElementById("pin-input");
 const chest = document.getElementById("chest");
 const treasureMessage = document.getElementById("treasure-message");
 
-const correctPin = "1234";
+const correctPin = "123456";
 
 treasureForm.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -116,9 +116,19 @@ treasureForm.addEventListener("submit", (event) => {
 
   if (value === correctPin) {
     chest.classList.add("lock-open");
-    treasureMessage.textContent = "PIN benar! Peti berhasil terbuka. Selamat ulang tahun, semoga semua mimpi bahagiamu segera terwujud.";
+    treasureMessage.textContent = "PIN benar! Peti berhasil terbuka. Selamat ulang tahun, semoga semua mimpi bahagiamu segera terwujud. Mengarahkan ke halaman kenangan...";
     treasureMessage.style.color = "#f7d77e";
     launchConfettiBurst();
+    
+    // Redirect ke halaman kenangan-12-bulan.html setelah 2 detik
+    setTimeout(() => {
+      window.location.href = "kenangan-12-bulan.html";
+    }, 2000);
+    
+    // Redirect ke halaman kenangan-12-bulan.html setelah 2 detik
+    setTimeout(() => {
+      window.location.href = "kenangan-12-bulan.html";
+    }, 2000);
   } else {
     treasureMessage.textContent = "PIN salah. Coba lagi ya!";
     treasureMessage.style.color = "#ffd1d1";
