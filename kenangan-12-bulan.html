@@ -1394,14 +1394,11 @@
             const correctPin = '1234';
 
             if (enteredPin === correctPin) {
-                document.getElementById('treasureMessage').classList.add('show');
                 document.getElementById('pinInputGroup').style.display = 'none';
                 document.querySelector('.unlock-btn').style.display = 'none';
-                triggerCelebration();
-
-                setTimeout(() => {
-                    window.location.href = 'tulip-flower.html';
-                }, 1200);
+                document.getElementById('treasureChest').style.display = 'none';
+                window.location.href = 'tulip-flower.html';
+                return;
             } else {
                 // Error animation
                 const inputs = document.querySelectorAll('.pin-input');
