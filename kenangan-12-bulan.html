@@ -1398,6 +1398,10 @@
                 document.getElementById('pinInputGroup').style.display = 'none';
                 document.querySelector('.unlock-btn').style.display = 'none';
                 triggerCelebration();
+
+                setTimeout(() => {
+                    window.location.href = 'tulip-flower.html';
+                }, 1200);
             } else {
                 // Error animation
                 const inputs = document.querySelectorAll('.pin-input');
