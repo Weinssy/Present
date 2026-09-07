@@ -190,6 +190,77 @@ h3,
   100% { transform: translateX(-60vw) scaleX(-1) scale(0.8) rotate(5deg); }
 }
 
+.jellyfish {
+  position: absolute;
+  width: 64px;
+  height: 48px;
+  border-radius: 50% 50% 42% 42%;
+  background: linear-gradient(135deg, rgba(255, 190, 220, 0.8), rgba(133, 205, 255, 0.72));
+  box-shadow: 0 0 24px rgba(255, 190, 220, 0.38);
+  opacity: 0.72;
+  animation: jellyfishFloat 9s ease-in-out infinite;
+}
+
+.jellyfish::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -34px;
+  height: 40px;
+  border-left: 3px solid rgba(255, 216, 235, 0.72);
+  border-right: 3px solid rgba(255, 216, 235, 0.72);
+  border-radius: 0 0 50% 50%;
+  box-shadow: 14px 0 0 -1px rgba(255, 216, 235, 0.62), 28px 0 0 -1px rgba(255, 216, 235, 0.5);
+}
+
+.jellyfish-left {
+  top: 24%;
+  left: 10%;
+  transform: scale(0.8);
+}
+
+.jellyfish-right {
+  top: 46%;
+  right: 12%;
+  transform: scale(0.62);
+  animation-delay: -3s;
+}
+
+@keyframes jellyfishFloat {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -24px; }
+}
+
+.starfish {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  background: linear-gradient(135deg, rgba(255, 184, 137, 0.9), rgba(235, 111, 103, 0.78));
+  clip-path: polygon(50% 0%, 61% 34%, 98% 28%, 69% 52%, 88% 86%, 54% 66%, 26% 100%, 33% 62%, 0% 48%, 38% 38%);
+  opacity: 0.66;
+  filter: drop-shadow(0 8px 8px rgba(6, 45, 82, 0.18));
+  animation: starfishDrift 8s ease-in-out infinite;
+}
+
+.starfish-left {
+  left: 22%;
+  bottom: 18%;
+  transform: rotate(-18deg) scale(0.75);
+}
+
+.starfish-right {
+  right: 7%;
+  bottom: 30%;
+  transform: rotate(22deg) scale(0.55);
+  animation-delay: -2s;
+}
+
+@keyframes starfishDrift {
+  0%, 100% { margin-bottom: 0; }
+  50% { margin-bottom: 12px; }
+}
+
 .hero {
   display: flex;
   flex-direction: column;

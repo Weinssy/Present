@@ -1,4 +1,4 @@
-const birthdayDate = new Date("2026-12-10T00:00:00");
+const birthdayDate = new Date("2026-12-12T00:00:00");
 
 const countdownEls = {
   days: document.getElementById("days"),
@@ -232,9 +232,15 @@ audioPlayer.addEventListener("ended", () => {
 
 updateTrackUI();
 
+audioPlayer.play().catch(() => {});
+
 window.addEventListener("click", () => {
   if (!audioPlayer.src) {
     updateTrackUI();
+  }
+
+  if (!isAudioPlaying) {
+    audioPlayer.play().catch(() => {});
   }
 }, { once: true });
 
