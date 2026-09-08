@@ -735,6 +735,21 @@ h3,
   margin-top: 24px;
 }
 
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 360px;
+  margin: 22px auto 0;
+  color: rgba(255,255,255,0.78);
+}
+
+.volume-control input {
+  flex: 1;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
 .control-btn,
 .play-btn {
   border: none;

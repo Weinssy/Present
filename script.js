@@ -144,9 +144,19 @@ const playPauseBtn = document.getElementById("play-pause");
 const prevTrackBtn = document.getElementById("prev-track");
 const nextTrackBtn = document.getElementById("next-track");
 const musicToggle = document.getElementById("music-toggle");
+const volumeControl = document.getElementById("volume-control");
 
 let currentTrackIndex = 0;
 let isAudioPlaying = false;
+
+audioPlayer.volume = Number(volumeControl.value) / 100;
+
+volumeControl.addEventListener("input", () => {
+  audioPlayer.volume = Number(volumeControl.value) / 100;
+  musicToggle.innerHTML = audioPlayer.volume === 0
+    ? '<i class="fa-solid fa-volume-xmark"></i>'
+    : '<i class="fa-solid fa-volume-high"></i>';
+});
 
 function getCurrentTrack() {
   return playlistItems[currentTrackIndex];

@@ -483,10 +483,8 @@
                 <i class="fas fa-music"></i>
             </div>
             <div class="player-info">
-                <!-- EDIT DI SINI: Ubah nama lagu -->
-                <div class="player-title">Lagu Kenangan</div>
-                <!-- EDIT DI SINI: Ubah nama artis -->
-                <div class="player-artist">Artis Favorit</div>
+                <div class="player-title" id="playerTitle">If I Had A Gun</div>
+                <div class="player-artist" id="playerArtist">Noel Gallagher</div>
             </div>
         </div>
 
@@ -518,9 +516,8 @@
             <i class="fas fa-volume-up" style="color: var(--ocean-medium); font-size: 0.9rem;"></i>
         </div>
 
-        <!-- EDIT DI SINI: Ganti src dengan path file MP3 Anda (format: "audio/lagu-kenangan.mp3") -->
         <audio id="audioPlayer" style="display: none;">
-            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            <source src="music/If I had a gun.mp3" type="audio/mpeg">
         </audio>
     </div>
 
@@ -701,8 +698,30 @@
 
         // ========== AUDIO PLAYER FUNCTIONS ==========
         const audio = document.getElementById('audioPlayer');
+        const playerTitle = document.getElementById('playerTitle');
+        const playerArtist = document.getElementById('playerArtist');
+        const tracks = [
+            { src: 'music/If I had a gun.mp3', title: 'If I Had A Gun', artist: 'Noel Gallagher' },
+            { src: 'music/Alexandra.mp3', title: 'Alexandra', artist: 'Reality Club' },
+            { src: 'music/Celengan Rindu.mp3', title: 'Celengan Rindu', artist: 'Andmesh Kamaleng' }
+        ];
         let isPlaying = false;
         let currentTrackIndex = 0;
+
+        audio.volume = 0.7;
+
+        function loadTrack(index, shouldPlay = false) {
+            currentTrackIndex = (index + tracks.length) % tracks.length;
+            const track = tracks[currentTrackIndex];
+            audio.src = track.src;
+            playerTitle.textContent = track.title;
+            playerArtist.textContent = track.artist;
+            audio.load();
+
+            if (shouldPlay) {
+                audio.play().catch(() => {});
+            }
+        }
 
         function togglePlay() {
             const playPauseBtn = document.getElementById('playPauseBtn');
@@ -752,13 +771,11 @@
         });
 
         function previousTrack() {
-            // Toggle play/pause or implement track list if needed
-            audio.currentTime = Math.max(0, audio.currentTime - 10);
+            loadTrack(currentTrackIndex - 1, isPlaying);
         }
 
         function nextTrack() {
-            // Toggle play/pause or implement track list if needed
-            audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
+            loadTrack(currentTrackIndex + 1, isPlaying);
         }
 
         function togglePlayer() {
@@ -835,7 +852,7 @@
         window.addEventListener('load', () => {
             initializeGalleries();
             document.getElementById('volumeControl').value = 70;
-            audio.volume = 0.7;
+            loadTrack(0);
         });
     </script>
 </body>
