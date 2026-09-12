@@ -94,7 +94,7 @@ button, input { font: inherit; }
 @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
 .unlock-btn { background: linear-gradient(135deg, var(--ocean-medium), var(--ocean-light)); padding: 12px 40px; border-radius: 50px; box-shadow: 0 4px 15px rgba(42,143,163,.3); }
 
-.audio-player { position: fixed; bottom: 30px; right: 30px; background: white; border-radius: 15px; padding: 20px; box-shadow: 0 5px 30px rgba(0,0,0,.2); width: 300px; z-index: 100; }
+.audio-player { position: relative; background: rgba(255, 252, 237, .96); border-radius: 15px; padding: 20px; box-shadow: 0 8px 24px rgba(25, 74, 52, .2); width: min(calc(100% - 40px), 520px); margin: 0 auto 80px; z-index: 1; }
 .player-header { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
 .player-icon { width: 50px; height: 50px; background: linear-gradient(135deg, var(--ocean-medium), var(--ocean-light)); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; }
 .player-info { flex: 1; } .player-title { font-size: .9rem; font-weight: 600; color: var(--ocean-dark); } .player-artist { font-size: .8rem; color: var(--text-light); }
@@ -107,5 +107,5 @@ footer { background: #183e32; color: white; text-align: center; padding: 30px 20
 .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.9); z-index: 200; align-items: center; justify-content: center; } .lightbox.active { display: flex; }
 .lightbox-content { position: relative; max-width: 90vw; max-height: 90vh; } .lightbox-img { width: 100%; height: 100%; object-fit: contain; } .lightbox-close { position: absolute; top: -40px; right: 0; background: none; border: 0; color: white; font-size: 2rem; cursor: pointer; }
 
-@media (max-width: 768px) { .header { padding: 40px 20px 60px; } .header h1 { font-size: 2rem; } .timeline-title { font-size: 1.8rem; } .months-grid { grid-template-columns: 1fr; gap: 20px; } .audio-player { width: calc(100% - 40px); bottom: 20px; right: 20px; left: 20px; } .treasure-container { padding: 30px 20px; } .treasure-title { font-size: 1.8rem; } }
+@media (max-width: 768px) { .header { padding: 40px 20px 60px; } .header h1 { font-size: 2rem; } .timeline-title { font-size: 1.8rem; } .months-grid { grid-template-columns: 1fr; gap: 20px; } .treasure-container { padding: 30px 20px; } .treasure-title { font-size: 1.8rem; } }
 @media (max-width: 480px) { .header h1 { font-size: 1.5rem; } .pin-input { width: 45px; height: 45px; font-size: 1.2rem; } .audio-player { padding: 15px; } .player-icon { width: 40px; height: 40px; font-size: 1.2rem; } }

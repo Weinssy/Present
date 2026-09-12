@@ -492,7 +492,6 @@
 
     <!-- ===== AUDIO PLAYER ===== -->
     <div class="audio-player">
-        <button class="close-player" onclick="togglePlayer()">✕</button>
         <div class="player-header">
             <div class="player-icon">
                 <i class="fas fa-music"></i>
@@ -791,11 +790,6 @@
 
         function nextTrack() {
             loadTrack(currentTrackIndex + 1, isPlaying);
-        }
-
-        function togglePlayer() {
-            const player = document.querySelector('.audio-player');
-            player.style.display = player.style.display === 'none' ? 'block' : 'none';
         }
 
         // ========== CELEBRATION ANIMATION ==========
