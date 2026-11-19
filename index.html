@@ -1,226 +1,623 @@
 <!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Website ucapan ulang tahun dengan tema laut dan interaksi modern." />
-    <title>Happy Birthday Keisya Azzahra</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="ocean-bg">
-      <div class="bubble bubble-1"></div>
-      <div class="bubble bubble-2"></div>
-      <div class="bubble bubble-3"></div>
-      <div class="bubble bubble-4"></div>
-      <div class="bubble bubble-5"></div>
-      <div class="bubble bubble-6"></div>
-      <div class="fish fish-left"></div>
-      <div class="fish fish-right"></div>
-      <div class="jellyfish jellyfish-left" aria-hidden="true"></div>
-      <div class="jellyfish jellyfish-right" aria-hidden="true"></div>
-      <div class="starfish starfish-left" aria-hidden="true"></div>
-      <div class="starfish starfish-right" aria-hidden="true"></div>
-    </div>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lotus for her 🪷</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪷</text></svg>">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #1b1024 0%, #090814 60%, #020308 100%);
+    font-family: 'Georgia', 'Times New Roman', serif;
+  }
+  canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .lotus-letter {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 3.5vh;
+    width: min(580px, calc(100% - 32px));
+    padding: 20px 26px 22px;
+    transform: translateX(-50%);
+    color: #ffeef5;
+    text-align: center;
+    background: rgba(18, 9, 24, 0.74);
+    border: 1px solid rgba(255, 182, 213, 0.36);
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.42), 0 0 28px rgba(244, 114, 182, 0.14);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    animation: letterReveal 1.2s ease 5.2s forwards;
+  }
+  .lotus-letter h1 {
+    margin-bottom: 8px;
+    color: #ffc2dc;
+    font-size: clamp(1.35rem, 3.8vw, 1.9rem);
+    font-weight: normal;
+    letter-spacing: 0.3px;
+  }
+  .lotus-letter p {
+    font-size: clamp(0.84rem, 2vw, 0.98rem);
+    line-height: 1.7;
+    color: #fbe7f0;
+  }
+  .next-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1f0d1b;
+    background: linear-gradient(135deg, #ffd1e6 0%, #ff9ec7 55%, #ffd98e 100%);
+    box-shadow: 0 6px 20px rgba(255, 140, 190, 0.32);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  }
+  .next-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(255, 158, 199, 0.48);
+    filter: brightness(1.04);
+  }
+  .next-btn:active {
+    transform: translateY(0);
+  }
+  @keyframes letterReveal {
+    from { opacity: 0; transform: translate(-50%, 16px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+  @media (max-width: 600px) {
+    .lotus-letter {
+      bottom: 2vh;
+      padding: 16px 18px 18px;
+    }
+    .lotus-letter p {
+      line-height: 1.55;
+    }
+    .next-btn {
+      margin-top: 12px;
+      padding: 9px 18px;
+      font-size: 0.85rem;
+    }
+  }
+</style>
+</head>
+<body>
 
-    <div id="confetti-layer"></div>
+<canvas id="c"></canvas>
 
-    <header class="hero section reveal">
-      <div class="hero-badge">Keisya Birthday Celebration</div>
-      <div class="hero-card">
-        <div class="profile-wrap">
-          <!-- EDIT DI SINI -->
-          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80" alt="Foto ulang tahun" class="profile-photo" />
-        </div>
+<section class="lotus-letter" aria-labelledby="letter-title">
+  <h1 id="letter-title">Pesan Spesial Untukmu</h1>
+  <p>Terima kasih telah menemani kami dalam perjalanan indah selama 12 bulan ini. Setiap momen, setiap tawa, dan setiap kenangan yang kita bagikan menjadi harta karun yang paling berharga. Semoga tahun depan membawa lebih banyak kebahagiaan, cinta, dan momen-momen spesial yang akan kita kenang selamanya. Dengan cinta dan penuh harapan, kita memasuki petualangan baru bersama.</p>
+  <a href="birthday.html" class="next-btn">Buka Kejutan Selanjutnya <span aria-hidden="true">→</span></a>
+</section>
 
-        <p class="eyebrow">Selamat Ulang Tahun</p>
-        <!-- EDIT DI SINI -->
-        <h1>Keisya Azzahra</h1>
-        <!-- EDIT DI SINI -->
-        <p class="subtitle">Semoga hari ini penuh warna, bahagia, dan banyak momen yang membekas seperti ombak yang tak pernah berhenti memberi senyuman.</p>
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let W, H, CX, BASE;
 
-        <div class="countdown-box">
-          <div class="countdown-title">Waktu Menuju Hari Spesial</div>
-          <div class="countdown" id="countdown">
-            <div class="time-block">
-              <span id="days">00</span>
-              <small>Hari</small>
-            </div>
-            <div class="time-block">
-              <span id="hours">00</span>
-              <small>Jam</small>
-            </div>
-            <div class="time-block">
-              <span id="minutes">00</span>
-              <small>Menit</small>
-            </div>
-            <div class="time-block">
-              <span id="seconds">00</span>
-              <small>Detik</small>
-            </div>
-          </div>
-        </div>
-      </div>
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+  CX = W / 2;
+  BASE = H < 740 ? H * 0.56 : H * 0.62;
+}
+resize();
+window.addEventListener('resize', resize);
 
-      <button id="surprise-button" class="surprise-btn" type="button">
-        <span class="bubble-icon"><i class="fa-solid fa-water"></i></span>
-        Buka Kejutan Laut!
-      </button>
-    </header>
+/* ── helpers ─────────────────────────────── */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const seg = (p, s, e) => easeOut(clamp((p - s) / (e - s), 0, 1));
 
-    <main>
-      <section class="story section reveal">
-        <div class="section-heading">
-          <span class="mini-tag">Pesan Bahagia</span>
-          <h2>Untukmu, yang selalu menenangkan hati</h2>
-        </div>
+/* ── stars ───────────────────────────────── */
+const STARS = Array.from({ length: 210 }, () => ({
+  x: Math.random(),
+  y: Math.random() * 0.68,
+  r: Math.random() * 1.15 + 0.15,
+  phase: Math.random() * Math.PI * 2,
+  speed: 0.02 + Math.random() * 0.035,
+  gold: Math.random() < 0.22
+}));
 
-        <div class="message-card">
-          <p>
-            Hari ini bukan hanya soal bertambahnya umur, tapi juga tentang perjalanan indah yang telah kamu lalui.
-            Kamu adalah cahaya yang membawa ketenangan, keceriaan, dan semangat baru di setiap hari.
-          </p>
-          <p>
-            Semoga kamu selalu diberi kesehatan, kelapangan hati, dan keberanian untuk mengejar mimpi yang paling indah.
-            Selamat ulang tahun, semoga setiap langkahmu akan dibawa oleh keberuntungan dan kebahagiaan yang setinggi laut.
-          </p>
-        </div>
-      </section>
+function drawBg() {
+  const sky = ctx.createRadialGradient(CX, H * 0.34, 10, CX, H * 0.36, H * 0.85);
+  sky.addColorStop(0, '#2c1931');
+  sky.addColorStop(0.38, '#161224');
+  sky.addColorStop(0.72, '#090d16');
+  sky.addColorStop(1, '#03060b');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H);
+}
 
-      <section class="gallery section reveal">
-        <div class="section-heading">
-          <span class="mini-tag">Jejak di Pasir</span>
-          <h2>Kenangan yang selalu menempel</h2>
-        </div>
+function drawStars() {
+  for (const s of STARS) {
+    s.phase += s.speed;
+    const a = 0.14 + 0.5 * Math.abs(Math.sin(s.phase));
+    ctx.beginPath();
+    ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = s.gold ? `rgba(255, 224, 186, ${a})` : `rgba(255, 238, 248, ${a})`;
+    ctx.fill();
+  }
+}
 
-        <div class="gallery-grid">
-          <!-- EDIT DI SINI -->
-          <figure class="photo-card card-1">
-            <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=800&q=80" alt="Foto kenangan 1" />
-            <figcaption>Petualangan pertama</figcaption>
-          </figure>
-          <!-- EDIT DI SINI -->
-          <figure class="photo-card card-2">
-            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80" alt="Foto kenangan 2" />
-            <figcaption>Cerita kecil yang indah</figcaption>
-          </figure>
-          <!-- EDIT DI SINI -->
-          <figure class="photo-card card-3">
-            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80" alt="Foto kenangan 3" />
-            <figcaption>Hari yang menyenangkan</figcaption>
-          </figure>
-          <!-- EDIT DI SINI -->
-          <figure class="photo-card card-4">
-            <img src="https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&w=800&q=80" alt="Foto kenangan 4" />
-            <figcaption>Biasanya selalu tertawa</figcaption>
-          </figure>
-          <!-- EDIT DI SINI -->
-          <figure class="photo-card card-5">
-            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80" alt="Foto kenangan 5" />
-            <figcaption>Waktu yang berharga</figcaption>
-          </figure>
-          <!-- EDIT DI SINI -->
-          <figure class="photo-card card-6">
-            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=800&q=80" alt="Foto kenangan 6" />
-            <figcaption>Terima kasih sudah ada</figcaption>
-          </figure>
-        </div>
-      </section>
+/* ── pond water & ripples ────────────────── */
+function drawPond(t, sc, stems, p) {
+  const waterTop = BASE - 44 * sc;
+  const waterGrad = ctx.createLinearGradient(0, waterTop, 0, H);
+  waterGrad.addColorStop(0, 'rgba(13, 30, 38, 0.0)');
+  waterGrad.addColorStop(0.14, 'rgba(14, 34, 42, 0.85)');
+  waterGrad.addColorStop(0.45, 'rgba(9, 25, 34, 0.96)');
+  waterGrad.addColorStop(1, 'rgba(3, 10, 16, 1)');
+  ctx.fillStyle = waterGrad;
+  ctx.fillRect(0, waterTop, W, H - waterTop);
 
-      <section class="treasure section reveal">
-        <div class="treasure-box">
-          <div class="box-glow"></div>
-          <div class="box-head">
-            <span class="box-icon"><i class="fa-solid fa-gem"></i></span>
-            <h3>Peti Harta Rahasia</h3>
-          </div>
+  // Soft moonlit glow on the water around the lotus cluster
+  const moonPool = ctx.createRadialGradient(CX, BASE + 10 * sc, 8, CX, BASE + 15 * sc, 290 * sc);
+  moonPool.addColorStop(0, 'rgba(244, 143, 177, 0.16)');
+  moonPool.addColorStop(0.45, 'rgba(77, 182, 172, 0.09)');
+  moonPool.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = moonPool;
+  ctx.fillRect(0, waterTop, W, H - waterTop);
 
-          <div class="chest-wrap">
-            <div class="chest" id="chest">
-              <div class="chest-lid"></div>
-              <div class="chest-body"></div>
-              <div class="chest-lock">
-                <span class="lock-center"></span>
-              </div>
-            </div>
-          </div>
+  // Subtle horizontal water shimmer lines
+  ctx.save();
+  for (let i = 0; i < 14; i++) {
+    const wy = BASE - 14 * sc + i * 15 * sc;
+    if (wy > H) break;
+    const wave = Math.sin(t * 0.0012 + i * 1.1) * 18 * sc;
+    const wlen = (90 + (i % 4) * 55) * sc;
+    ctx.beginPath();
+    ctx.moveTo(CX - wlen + wave, wy);
+    ctx.lineTo(CX + wlen + wave, wy);
+    ctx.strokeStyle = `rgba(190, 235, 230, ${0.055 - i * 0.003})`;
+    ctx.lineWidth = 1.2 * sc;
+    ctx.stroke();
+  }
+  ctx.restore();
 
-          <form id="treasure-form" class="treasure-form">
-            <label for="pin-input">Masukkan PIN 6 digit</label>
-            <div class="pin-wrap">
-              <input id="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" aria-label="PIN" />
-              <button type="submit">Buka</button>
-            </div>
-            <p id="treasure-message" class="treasure-message"></p>
-          </form>
-        </div>
-      </section>
-    </main>
+  // Concentric ripples around each stem base
+  const rippleProg = seg(p, 0.02, 0.25);
+  if (rippleProg > 0) {
+    stems.forEach((st, idx) => {
+      const rx = CX + st.bxo;
+      const ry = BASE + st.byo;
+      for (let r = 0; r < 2; r++) {
+        const phase = ((t * 0.00055 + idx * 0.27 + r * 0.5) % 1);
+        const rad = (10 + phase * 34) * sc;
+        const alpha = (1 - phase) * 0.26 * rippleProg;
+        ctx.beginPath();
+        ctx.ellipse(rx, ry, rad, rad * 0.28, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(186, 230, 235, ${alpha})`;
+        ctx.lineWidth = 1.1 * sc;
+        ctx.stroke();
+      }
+    });
+  }
+}
 
-    <section class="audio-section section reveal">
-      <div class="player-card">
-        <div class="player-header">
-          <div>
-            <span class="mini-tag">Playlist </span>
-            <h3>Now Playing</h3>
-          </div>
-          <button id="music-toggle" class="music-toggle" type="button" aria-label="Toggle music">
-            <i class="fa-solid fa-volume-high"></i>
-          </button>
-        </div>
+/* ── floating lily pads ──────────────────── */
+function drawLilyPad(x, y, rx, cleftAngle, rot, prog) {
+  if (prog <= 0) return;
+  const rX = rx * prog;
+  const rY = rX * 0.34;
+  const gap = 0.32;
 
-        <div class="track-info">
-          <div class="track-art">🌊</div>
-          <div>
-            <p id="track-title">Deburan Ombak Selamat Ultah</p>
-            <small>Memorable Songs</small>
-          </div>
-        </div>
+  ctx.save();
+  ctx.translate(x, y);
 
-        <audio id="audio-player" preload="metadata"></audio>
+  // Water shadow beneath lily pad
+  ctx.beginPath();
+  ctx.ellipse(0, rY * 0.26, rX * 1.03, rY * 1.02, 0, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(2, 10, 14, 0.45)';
+  ctx.fill();
 
-        <div class="controls">
-          <button id="prev-track" class="control-btn" type="button"><i class="fa-solid fa-backward-step"></i></button>
-          <button id="play-pause" class="play-btn" type="button"><i class="fa-solid fa-play"></i></button>
-          <button id="next-track" class="control-btn" type="button"><i class="fa-solid fa-forward-step"></i></button>
-        </div>
+  // Pad body with classic V-shaped notch
+  ctx.save();
+  ctx.rotate(rot);
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.ellipse(0, 0, rX, rY, 0, cleftAngle + gap, cleftAngle + Math.PI * 2 - gap);
+  ctx.closePath();
 
-        <div class="volume-control">
-          <i class="fa-solid fa-volume-low" aria-hidden="true"></i>
-          <input id="volume-control" type="range" min="0" max="100" value="70" aria-label="Atur volume lagu" />
-          <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
-        </div>
+  const padGrad = ctx.createRadialGradient(-rX * 0.2, -rY * 0.2, rX * 0.08, 0, 0, rX);
+  padGrad.addColorStop(0, '#4f9c73');
+  padGrad.addColorStop(0.55, '#2b6b4c');
+  padGrad.addColorStop(0.92, '#1b4a34');
+  padGrad.addColorStop(1, '#123324');
+  ctx.fillStyle = padGrad;
+  ctx.fill();
 
-        <ul class="playlist" id="playlist">
-          <!-- EDIT DI SINI -->
-          <li class="playlist-item active" data-src="music/If I had a gun.mp3" data-title="If I Had A Gun">
-            <span>If I Had A Gun</span>
-            <small>Noel Gallagher</small>
-          </li>
-          <!-- EDIT DI SINI -->
-          <li class="playlist-item" data-src="music/Alexandra.mp3" data-title="Alexandra">
-            <span>Alexandra</span>
-            <small>Reality Club</small>
-          </li>
-          <!-- EDIT DI SINI -->
-          <li class="playlist-item" data-src="music/Celengan Rindu.mp3" data-title="Celengan Rindu">
-            <span>Celengan Rindu</span>
-            <small>Andmesh Kamaleng</small>
-          </li>
-        </ul>
-      </div>
-    </section>
+  ctx.strokeStyle = 'rgba(154, 219, 178, 0.28)';
+  ctx.lineWidth = Math.max(1, rX * 0.025);
+  ctx.stroke();
 
-    <footer class="footer reveal">
-      <p class="footer-line">“Sampai jumpa di hari-hari menyenangkan lainnya.”</p>
-      <span class="footer-sign">With love, Keisya</span>
-    </footer>
+  // Radial leaf veins
+  ctx.strokeStyle = 'rgba(180, 235, 198, 0.14)';
+  ctx.lineWidth = Math.max(0.8, rX * 0.015);
+  for (let i = 0; i < 9; i++) {
+    const a = cleftAngle + gap + 0.28 + (i / 8) * (Math.PI * 2 - gap * 2 - 0.56);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(Math.cos(a) * rX * 0.86, Math.sin(a) * rY * 0.86);
+    ctx.stroke();
+  }
+  ctx.restore();
+  ctx.restore();
+}
 
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-    <script src="script.js"></script>
-  </body>
+/* ── elevated cupped lotus leaves ────────── */
+function drawRaisedLotusLeaf(x, y, size, prog, tilt) {
+  if (prog <= 0) return;
+  const w = size * prog;
+  const h = w * 0.34;
+
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(tilt);
+
+  // Cupped umbrella-like lotus leaf silhouette
+  ctx.beginPath();
+  ctx.moveTo(-w, 0);
+  ctx.bezierCurveTo(-w * 0.75, -h * 1.15, w * 0.75, -h * 1.15, w, 0);
+  ctx.bezierCurveTo(w * 0.55, h * 0.55, -w * 0.55, h * 0.55, -w, 0);
+
+  const lg = ctx.createLinearGradient(0, -h, 0, h * 0.5);
+  lg.addColorStop(0, '#58a87d');
+  lg.addColorStop(0.55, '#2f6d4f');
+  lg.addColorStop(1, '#1c4733');
+  ctx.fillStyle = lg;
+  ctx.fill();
+
+  ctx.strokeStyle = 'rgba(170, 230, 195, 0.22)';
+  ctx.lineWidth = Math.max(1, w * 0.025);
+  ctx.stroke();
+
+  // Gentle radiating ribs
+  ctx.strokeStyle = 'rgba(200, 245, 215, 0.14)';
+  ctx.lineWidth = Math.max(0.8, w * 0.015);
+  for (let i = -3; i <= 3; i++) {
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.1);
+    ctx.quadraticCurveTo(i * w * 0.14, -h * 0.35, i * w * 0.27, -h * 0.55 + Math.abs(i) * h * 0.12);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* ── sparkles / fireflies ────────────────── */
+const SPARKS = Array.from({ length: 34 }, () => {
+  const s = {};
+  resetSp(s);
+  s.life = Math.random() * s.max;
+  return s;
+});
+
+function resetSp(s) {
+  s.x = CX + (Math.random() - 0.5) * 320;
+  s.y = BASE - 40 - Math.random() * 340;
+  s.vy = -0.24 - Math.random() * 0.48;
+  s.life = 0;
+  s.max = 0.6 + Math.random() * 0.55;
+  s.sz = 1.4 + Math.random() * 2.4;
+  s.hue = Math.random() < 0.65 ? 328 + Math.random() * 28 : 38 + Math.random() * 14;
+}
+
+function drawSparkles(show) {
+  if (!show) return;
+  for (const s of SPARKS) {
+    s.life += 0.0085;
+    if (s.life > s.max) resetSp(s);
+    const a = Math.sin((s.life / s.max) * Math.PI) * show;
+    ctx.beginPath();
+    ctx.arc(s.x + Math.sin(s.life * 4) * 6, s.y + s.vy * s.life * 55, s.sz, 0, Math.PI * 2);
+    ctx.fillStyle = `hsla(${s.hue}, 100%, 82%, ${a})`;
+    ctx.shadowColor = `hsla(${s.hue}, 100%, 90%, ${a})`;
+    ctx.shadowBlur = 12;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+}
+
+/* ── bezier helpers ──────────────────────── */
+function bezPt(x0, y0, cx1, cy1, cx2, cy2, x1, y1, t) {
+  const m = 1 - t;
+  return [
+    m * m * m * x0 + 3 * m * m * t * cx1 + 3 * m * t * t * cx2 + t * t * t * x1,
+    m * m * m * y0 + 3 * m * m * t * cy1 + 3 * m * t * t * cy2 + t * t * t * y1
+  ];
+}
+
+function bezAngle(x0, y0, cx1, cy1, cx2, cy2, x1, y1, t) {
+  const m = 1 - t;
+  const dx = 3 * m * m * (cx1 - x0) + 6 * m * t * (cx2 - cx1) + 3 * t * t * (x1 - cx2);
+  const dy = 3 * m * m * (cy1 - y0) + 6 * m * t * (cy2 - cy1) + 3 * t * t * (y1 - cy2);
+  return Math.atan2(dy, dx);
+}
+
+function drawStem(x0, y0, cx1, cy1, cx2, cy2, x1, y1, prog, thick, col) {
+  if (prog <= 0) return;
+  ctx.beginPath();
+  const steps = 48;
+  for (let i = 0; i <= steps * prog; i++) {
+    const [px, py] = bezPt(x0, y0, cx1, cy1, cx2, cy2, x1, y1, i / steps);
+    i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+  }
+  ctx.strokeStyle = col;
+  ctx.lineWidth = thick;
+  ctx.lineCap = 'round';
+  ctx.shadowColor = col;
+  ctx.shadowBlur = 3;
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+}
+
+/* ── lotus petal & golden center ─────────── */
+function drawLotusPetal(len, wid, angle, cBase, cMid, cTip, edgeAlpha) {
+  ctx.save();
+  ctx.rotate(angle);
+
+  const grad = ctx.createLinearGradient(0, 0, 0, -len);
+  grad.addColorStop(0, cBase);
+  grad.addColorStop(0.45, cMid);
+  grad.addColorStop(0.86, cTip);
+  grad.addColorStop(1, '#ffe6f0');
+
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.bezierCurveTo(-wid * 0.85, -len * 0.24, -wid * 0.96, -len * 0.68, 0, -len);
+  ctx.bezierCurveTo(wid * 0.96, -len * 0.68, wid * 0.85, -len * 0.24, 0, 0);
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // Luminous delicate petal rim
+  ctx.strokeStyle = `rgba(255, 240, 248, ${edgeAlpha})`;
+  ctx.lineWidth = Math.max(0.7, wid * 0.045);
+  ctx.stroke();
+
+  // Subtle central rib line
+  ctx.beginPath();
+  ctx.moveTo(0, -len * 0.08);
+  ctx.lineTo(0, -len * 0.9);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+  ctx.lineWidth = Math.max(0.6, wid * 0.03);
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+function drawLotusCenter(s, open) {
+  if (open <= 0.18) return;
+  const vis = clamp((open - 0.18) / 0.82, 0, 1);
+
+  ctx.save();
+  ctx.scale(vis, vis);
+
+  // Halo of golden stamens
+  const stamenCount = 17;
+  for (let i = 0; i < stamenCount; i++) {
+    const a = -0.88 + (i / (stamenCount - 1)) * 1.76;
+    const len = s * (0.48 + (1 - Math.abs(a)) * 0.14);
+    const tx = Math.sin(a) * len;
+    const ty = -Math.cos(a) * len;
+
+    ctx.beginPath();
+    ctx.moveTo(Math.sin(a) * s * 0.08, -s * 0.08);
+    ctx.quadraticCurveTo(tx * 0.55, ty * 0.6, tx, ty);
+    ctx.strokeStyle = 'rgba(255, 224, 130, 0.9)';
+    ctx.lineWidth = Math.max(1.0, s * 0.026);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(tx, ty, Math.max(1.4, s * 0.04), 0, Math.PI * 2);
+    ctx.fillStyle = '#fff59d';
+    ctx.shadowColor = 'rgba(255, 213, 79, 0.95)';
+    ctx.shadowBlur = 7;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
+  // Flat-topped golden lotus receptacle (seed pod)
+  const podGrad = ctx.createLinearGradient(0, -s * 0.38, 0, -s * 0.05);
+  podGrad.addColorStop(0, '#ffe082');
+  podGrad.addColorStop(0.55, '#ffb300');
+  podGrad.addColorStop(1, '#8d6e1f');
+
+  ctx.beginPath();
+  ctx.moveTo(-s * 0.18, -s * 0.34);
+  ctx.lineTo(s * 0.18, -s * 0.34);
+  ctx.quadraticCurveTo(s * 0.11, -s * 0.06, 0, -s * 0.03);
+  ctx.quadraticCurveTo(-s * 0.11, -s * 0.06, -s * 0.18, -s * 0.34);
+  ctx.fillStyle = podGrad;
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.ellipse(0, -s * 0.34, s * 0.18, s * 0.05, 0, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffd54f';
+  ctx.fill();
+
+  // Tiny seed dimples on receptacle top
+  ctx.fillStyle = 'rgba(121, 85, 18, 0.78)';
+  [-0.09, 0, 0.09].forEach((dx, idx) => {
+    ctx.beginPath();
+    ctx.arc(s * dx, -s * (0.34 + (idx === 1 ? 0.012 : -0.004)), Math.max(1.1, s * 0.02), 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  ctx.restore();
+}
+
+function drawLotusFlower(x, y, size, prog, t, wob, stemAngle, isBud) {
+  if (prog <= 0) return;
+
+  const s = size * prog * 1.48;
+  const rot = (stemAngle + Math.PI / 2) * 0.28 + Math.sin(t * 0.001 + wob) * 0.035;
+  const maxOpen = isBud ? 0.22 : 1.0;
+  const open = easeInOut(clamp((prog - 0.12) / 0.88, 0, 1)) * maxOpen;
+
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+
+  // Soft outer lotus glow
+  ctx.shadowColor = 'rgba(255, 118, 178, 0.48)';
+  ctx.shadowBlur = 18 * prog;
+
+  // Small green calyx base where stem meets the flower
+  ctx.beginPath();
+  ctx.moveTo(-s * 0.14, 0);
+  ctx.quadraticCurveTo(0, s * 0.06, s * 0.14, 0);
+  ctx.quadraticCurveTo(0, -s * 0.12, -s * 0.14, 0);
+  ctx.fillStyle = '#3d7455';
+  ctx.fill();
+
+  // 1. OUTER SPREADING PETALS (deep rose-pink)
+  const outerAngles = [-1.18, -0.72, 0, 0.72, 1.18];
+  outerAngles.forEach((ang, idx) => {
+    const spread = ang * (0.14 + open * 0.86);
+    const len = s * (idx === 2 ? 1.02 : 0.92 - Math.abs(ang) * 0.08);
+    drawLotusPetal(len, s * 0.25, spread, '#fff0f5', '#ec407a', '#ad1457', 0.34);
+  });
+
+  ctx.shadowBlur = 6;
+  ctx.shadowColor = 'rgba(18, 4, 14, 0.28)';
+
+  // 2. MIDDLE CUPPED PETALS (luminous rose pink)
+  const midAngles = [-0.82, -0.38, 0.38, 0.82];
+  midAngles.forEach((ang) => {
+    const spread = ang * (0.12 + open * 0.88);
+    drawLotusPetal(s * 0.96, s * 0.26, spread, '#fff8eb', '#f48fb1', '#d81b60', 0.42);
+  });
+
+  // 3. GOLDEN RECEPTACLE & STAMENS (visible as bloom opens)
+  if (!isBud) {
+    drawLotusCenter(s, open);
+  }
+
+  // 4. INNER UPRIGHT CRADLING PETALS (part slightly so golden core shines through)
+  const innerAngles = isBud ? [-0.14, 0, 0.14] : [-0.46, 0, 0.46];
+  innerAngles.forEach((ang, idx) => {
+    const spread = ang * (0.1 + open * 0.85);
+    const len = s * (idx === 1 ? (isBud ? 0.96 : 0.48) : 0.84);
+    drawLotusPetal(len, s * (idx === 1 && !isBud ? 0.2 : 0.22), spread, '#ffffff', '#f8bbd0', '#e91e63', 0.55);
+  });
+
+  ctx.restore();
+}
+
+/* ════════════════════════════════════════════
+   LOTUS POND SCENE
+   ════════════════════════════════════════════ */
+const START = Date.now();
+const DURATION = 5200;
+
+function buildStems(sc) {
+  return [
+    { bxo: -135 * sc, byo: 6 * sc,  cp1x: -145 * sc, cp1y: -55 * sc,  cp2x: -165 * sc, cp2y: -120 * sc, tx: -185 * sc, ty: -175 * sc, fs: 24 * sc, ps: [0.08, 0.48], wob: 1.5, isBud: true },
+    { bxo: -66 * sc,  byo: 2 * sc,  cp1x: -76 * sc,  cp1y: -70 * sc,  cp2x: -98 * sc,  cp2y: -145 * sc, tx: -106 * sc, ty: -210 * sc, fs: 34 * sc, ps: [0.04, 0.43], wob: 0.7, isBud: false },
+    { bxo: 0,         byo: 0,       cp1x: -6 * sc,   cp1y: -95 * sc,  cp2x: 8 * sc,    cp2y: -185 * sc, tx: 0,         ty: -275 * sc, fs: 45 * sc, ps: [0.00, 0.39], wob: 0.0, isBud: false },
+    { bxo: 66 * sc,   byo: 3 * sc,  cp1x: 76 * sc,   cp1y: -68 * sc,  cp2x: 96 * sc,   cp2y: -138 * sc, tx: 105 * sc,  ty: -200 * sc, fs: 33 * sc, ps: [0.05, 0.44], wob: -0.7, isBud: false },
+    { bxo: 136 * sc,  byo: 7 * sc,  cp1x: 146 * sc,  cp1y: -52 * sc,  cp2x: 168 * sc,  cp2y: -115 * sc, tx: 184 * sc,  ty: -165 * sc, fs: 23 * sc, ps: [0.09, 0.49], wob: -1.4, isBud: true }
+  ];
+}
+
+function buildRaisedLeaves(sc) {
+  return [
+    { bxo: -96 * sc, byo: 10 * sc, cp1x: -122 * sc, cp1y: -42 * sc, cp2x: -152 * sc, cp2y: -85 * sc, tx: -162 * sc, ty: -116 * sc, sz: 44 * sc, tilt: -0.14, ps: [0.03, 0.40] },
+    { bxo: 94 * sc,  byo: 11 * sc, cp1x: 120 * sc,  cp1y: -40 * sc, cp2x: 146 * sc,  cp2y: -80 * sc, tx: 156 * sc,  ty: -108 * sc, sz: 40 * sc, tilt: 0.16,  ps: [0.06, 0.42] }
+  ];
+}
+
+function draw() {
+  const elapsed = Date.now() - START;
+  const p = Math.min(elapsed / DURATION, 1);
+  const t = elapsed;
+
+  ctx.clearRect(0, 0, W, H);
+  drawBg();
+  drawStars();
+
+  let sc = Math.min(W, H) / 680;
+  if (W < 600) sc = Math.min(W / 380, H / 720);
+
+  const bx = CX;
+  const by = BASE;
+  const SD = '#295742';
+  const SL = '#468265';
+  const stems = buildStems(sc);
+  const raisedLeaves = buildRaisedLeaves(sc);
+
+  drawPond(t, sc, stems, p);
+
+  // Floating lily pads on the pond surface
+  const pads = [
+    { x: bx - 255 * sc, y: by + 8 * sc,  rx: 66 * sc, cleft: 0.4,  rot: -0.12, ps: [0.00, 0.24] },
+    { x: bx + 258 * sc, y: by + 10 * sc, rx: 62 * sc, cleft: 2.6,  rot: 0.1,   ps: [0.02, 0.26] },
+    { x: bx - 145 * sc, y: by - 12 * sc, rx: 46 * sc, cleft: -0.9, rot: 0.05,  ps: [0.04, 0.28] },
+    { x: bx + 150 * sc, y: by - 10 * sc, rx: 44 * sc, cleft: 1.9,  rot: -0.06, ps: [0.05, 0.29] },
+    { x: bx - 340 * sc, y: by + 42 * sc, rx: 54 * sc, cleft: 0.8,  rot: 0.08,  ps: [0.06, 0.30] },
+    { x: bx + 345 * sc, y: by + 46 * sc, rx: 50 * sc, cleft: 2.1,  rot: -0.08, ps: [0.07, 0.31] }
+  ];
+  pads.forEach(pad => {
+    const pp = seg(p, pad.ps[0], pad.ps[1]);
+    drawLilyPad(pad.x, pad.y, pad.rx, pad.cleft, pad.rot, pp);
+  });
+
+  // Raised cupped lotus leaves in the background
+  raisedLeaves.forEach((lf) => {
+    const sx0 = bx + lf.bxo, sy0 = by + lf.byo;
+    const sx1 = bx + lf.tx,  sy1 = by + lf.ty;
+    const cp1x = bx + lf.cp1x, cp1y = by + lf.cp1y;
+    const cp2x = bx + lf.cp2x, cp2y = by + lf.cp2y;
+    const sp = seg(p, lf.ps[0], lf.ps[1]);
+
+    drawStem(sx0, sy0, cp1x, cp1y, cp2x, cp2y, sx1, sy1, sp, 3.0 * sc, SD);
+    drawStem(sx0, sy0, cp1x, cp1y, cp2x, cp2y, sx1, sy1, sp, 1.5 * sc, SL);
+
+    const [lx, ly] = bezPt(sx0, sy0, cp1x, cp1y, cp2x, cp2y, sx1, sy1, Math.min(sp, 1));
+    const lp = seg(p, lf.ps[1] - 0.08, lf.ps[1] + 0.14);
+    drawRaisedLotusLeaf(lx, ly, lf.sz, lp, lf.tilt);
+  });
+
+  // Lotus stems and blooming heads
+  stems.forEach((st) => {
+    const sx0 = bx + st.bxo, sy0 = by + st.byo;
+    const sx1 = bx + st.tx,  sy1 = by + st.ty;
+    const cp1x = bx + st.cp1x, cp1y = by + st.cp1y;
+    const cp2x = bx + st.cp2x, cp2y = by + st.cp2y;
+    const sp = seg(p, st.ps[0], st.ps[1]);
+
+    drawStem(sx0, sy0, cp1x, cp1y, cp2x, cp2y, sx1, sy1, sp, 3.6 * sc, SD);
+    drawStem(sx0, sy0, cp1x, cp1y, cp2x, cp2y, sx1, sy1, sp, 1.9 * sc, SL);
+
+    const curT = Math.min(sp, 1);
+    const [fx, fy] = bezPt(sx0, sy0, cp1x, cp1y, cp2x, cp2y, sx1, sy1, curT);
+    const angle = bezAngle(sx0, sy0, cp1x, cp1y, cp2x, cp2y, sx1, sy1, curT);
+    const fp = seg(p, st.ps[1] - 0.05, st.ps[1] + 0.28);
+
+    drawLotusFlower(fx, fy, st.fs, fp, t, st.wob, angle, st.isBud);
+  });
+
+  drawSparkles(seg(p, 0.34, 0.56));
+  requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+</body>
 </html>
