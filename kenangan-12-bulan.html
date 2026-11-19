@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12 Bulan Bersamamu - Memory Recap</title>
+    
+    <link rel="stylesheet" href="kenangan-style.css">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Styles are kept in kenangan-style.css so this page stays easy to edit. -->
+</head>
+<body>
+    <div class="swamp-scene" aria-hidden="true">
+        <div class="water-haze"></div>
+        <div class="reed reed-left"></div>
+        <div class="reed reed-right"></div>
+        <div class="lily-pad pad-one"></div>
+        <div class="lily-pad pad-two"></div>
+        <div class="lily-pad pad-three"></div>
+        <div class="lotus lotus-one">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="lotus lotus-two">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <!-- ===== HEADER & INTRO ===== -->
+    <header class="header">
+        <div class="header-content">
+            <!-- EDIT DI SINI: Ubah judul utama -->
+            <h1>✨ 12 Bulan Bersamamu ✨</h1>
+            <!-- EDIT DI SINI: Ubah subjudul -->
+            <p class="header-subtitle">Perjalanan Indah Selama 12 Bulan Penuh Kenangan Manis</p>
+            <button class="celebrate-btn" onclick="triggerCelebration()">🎉 Rayakan 12 Bulan Kami! 🎉</button>
+        </div>
+    </header>
+
+    <!-- ===== TIMELINE SECTION ===== -->
+    <section class="timeline-section">
+        <h2 class="timeline-title">Linimasa Kenangan</h2>
+        
+        <div class="months-grid">
+            <!-- ===== BULAN 1: JANUARI ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">01</div>
+                    <!-- EDIT DI SINI: Ubah nama bulan -->
+                    <div class="month-name">JANUARI</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-1">
+                        <!-- EDIT DI SINI: Ganti src dengan path foto Anda (format: "foto/januari-1.jpg") -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Januari+1" alt="Foto Januari" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Januari+2" alt="Foto Januari" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Januari+3" alt="Foto Januari" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-1')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-1')">❯</button>
+                    <div class="gallery-controls" id="dots-1">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-1', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-1', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-1', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <!-- EDIT DI SINI: Ubah judul momen bulan ini -->
+                    <div class="month-title">Awal Tahun Baru</div>
+                    <!-- EDIT DI SINI: Ubah cerita/deskripsi bulan ini -->
+                    <div class="month-story">
+                        Cerita indah dimulai di awal tahun. Tuliskan momen spesial, kejadian berkesan, atau pesan manis yang ingin Anda kenang dari bulan Januari.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 2: FEBRUARI ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">02</div>
+                    <div class="month-name">FEBRUARI</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-2">
+                        <!-- EDIT DI SINI: Ganti foto February -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Februari+1" alt="Foto Februari" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Februari+2" alt="Foto Februari" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Februari+3" alt="Foto Februari" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-2')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-2')">❯</button>
+                    <div class="gallery-controls" id="dots-2">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-2', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-2', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-2', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Bulan Kasih Sayang</div>
+                    <div class="month-story">
+                        Bulan cinta tiba. Bagikan cerita spesial, kejutan indah, atau momen-momen berharga dari bulan Februari.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 3: MARET ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">03</div>
+                    <div class="month-name">MARET</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-3">
+                        <!-- EDIT DI SINI: Ganti foto Maret -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Maret+1" alt="Foto Maret" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Maret+2" alt="Foto Maret" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Maret+3" alt="Foto Maret" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-3')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-3')">❯</button>
+                    <div class="gallery-controls" id="dots-3">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-3', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-3', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-3', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Musim Baru Tiba</div>
+                    <div class="month-story">
+                        Maret membawa energi baru. Ceritakan petualangan, perjalanan, atau pencapaian istimewa Anda bulan ini.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 4: APRIL ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">04</div>
+                    <div class="month-name">APRIL</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-4">
+                        <!-- EDIT DI SINI: Ganti foto April -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=April+1" alt="Foto April" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=April+2" alt="Foto April" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=April+3" alt="Foto April" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-4')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-4')">❯</button>
+                    <div class="gallery-controls" id="dots-4">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-4', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-4', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-4', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Bulan Ceria</div>
+                    <div class="month-story">
+                        Kegembiraan mekar di setiap hari April. Bagikan tawa, keseruan, dan momen-momen yang membuat Anda tersenyum.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 5: MEI ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">05</div>
+                    <div class="month-name">MEI</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-5">
+                        <!-- EDIT DI SINI: Ganti foto Mei -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Mei+1" alt="Foto Mei" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Mei+2" alt="Foto Mei" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Mei+3" alt="Foto Mei" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-5')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-5')">❯</button>
+                    <div class="gallery-controls" id="dots-5">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-5', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-5', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-5', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Pertengahan Tahun Indah</div>
+                    <div class="month-story">
+                        Mei membawa kesegaran dan harapan baru. Catat momen spesial dan kejutan indah yang terjadi di bulan ini.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 6: JUNI ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">06</div>
+                    <div class="month-name">JUNI</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-6">
+                        <!-- EDIT DI SINI: Ganti foto Juni -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Juni+1" alt="Foto Juni" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Juni+2" alt="Foto Juni" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Juni+3" alt="Foto Juni" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-6')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-6')">❯</button>
+                    <div class="gallery-controls" id="dots-6">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-6', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-6', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-6', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Musim Panas Cerah</div>
+                    <div class="month-story">
+                        Juni hadir dengan kehangatan dan keindahan alam. Bagikan petualangan musim panas dan momen-momen berharga bersama orang terkasih.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 7: JULI ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">07</div>
+                    <div class="month-name">JULI</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-7">
+                        <!-- EDIT DI SINI: Ganti foto Juli -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Juli+1" alt="Foto Juli" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Juli+2" alt="Foto Juli" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Juli+3" alt="Foto Juli" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-7')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-7')">❯</button>
+                    <div class="gallery-controls" id="dots-7">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-7', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-7', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-7', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Bulan Penuh Warna</div>
+                    <div class="month-story">
+                        Juli membawa kegembiraan dan petualangan. Ceritakan liburan, perjalanan, atau kejutan indah yang membuat bulan ini berkesan.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 8: AGUSTUS ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">08</div>
+                    <div class="month-name">AGUSTUS</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-8">
+                        <!-- EDIT DI SINI: Ganti foto Agustus -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Agustus+1" alt="Foto Agustus" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Agustus+2" alt="Foto Agustus" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Agustus+3" alt="Foto Agustus" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-8')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-8')">❯</button>
+                    <div class="gallery-controls" id="dots-8">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-8', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-8', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-8', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Akhir Musim Panas</div>
+                    <div class="month-story">
+                        Agustus membawa kehangatan terakhir musim. Bagikan petualangan, keseruan, dan moment-moment tak terlupakan bersama orang-orang terkasih.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 9: SEPTEMBER ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">09</div>
+                    <div class="month-name">SEPTEMBER</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-9">
+                        <!-- EDIT DI SINI: Ganti foto September -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=September+1" alt="Foto September" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=September+2" alt="Foto September" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=September+3" alt="Foto September" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-9')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-9')">❯</button>
+                    <div class="gallery-controls" id="dots-9">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-9', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-9', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-9', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Transisi Menjelang Akhir Tahun</div>
+                    <div class="month-story">
+                        September membawa persiapan untuk kesuksesan baru. Catat pencapaian, impian, dan harapan indah yang terus Anda kejar.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 10: OKTOBER ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">10</div>
+                    <div class="month-name">OKTOBER</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-10">
+                        <!-- EDIT DI SINI: Ganti foto Oktober -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Oktober+1" alt="Foto Oktober" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Oktober+2" alt="Foto Oktober" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Oktober+3" alt="Foto Oktober" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-10')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-10')">❯</button>
+                    <div class="gallery-controls" id="dots-10">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-10', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-10', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-10', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Musim Gugur Tiba</div>
+                    <div class="month-story">
+                        Oktober membawa perubahan dan keindahan alam yang menakjubkan. Bagikan momen-momen indah, refleksi, dan rencana spesial di bulan ini.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 11: NOVEMBER ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">11</div>
+                    <div class="month-name">NOVEMBER</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-11">
+                        <!-- EDIT DI SINI: Ganti foto November -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=November+1" alt="Foto November" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=November+2" alt="Foto November" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=November+3" alt="Foto November" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-11')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-11')">❯</button>
+                    <div class="gallery-controls" id="dots-11">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-11', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-11', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-11', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Bulan Syukuran</div>
+                    <div class="month-story">
+                        November adalah waktu untuk berterima kasih. Catat hal-hal yang Anda syukuri, orang-orang terkasih, dan momen-momen berharga yang telah dialami.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BULAN 12: DESEMBER ===== -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-number">12</div>
+                    <div class="month-name">DESEMBER</div>
+                </div>
+                <div class="photo-gallery">
+                    <div class="gallery-slider" id="gallery-12">
+                        <!-- EDIT DI SINI: Ganti foto Desember -->
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Desember+1" alt="Foto Desember" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Desember+2" alt="Foto Desember" onclick="openLightbox(this.src)">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://via.placeholder.com/300x200?text=Desember+3" alt="Foto Desember" onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" onclick="prevSlide('gallery-12')">❮</button>
+                    <button class="gallery-nav next" onclick="nextSlide('gallery-12')">❯</button>
+                    <div class="gallery-controls" id="dots-12">
+                        <span class="gallery-dot active" onclick="goToSlide('gallery-12', 0)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-12', 1)"></span>
+                        <span class="gallery-dot" onclick="goToSlide('gallery-12', 2)"></span>
+                    </div>
+                </div>
+                <div class="month-content">
+                    <div class="month-title">Penutup Tahun Emas</div>
+                    <div class="month-story">
+                        Desember membawa penutupan indah untuk 12 bulan yang luar biasa. Bagikan pencapaian, kebahagiaan, dan harapan untuk tahun yang akan datang.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TREASURE CHEST SECTION ===== -->
+    <section class="treasure-section">
+        <h2 class="treasure-title">🎁 Peti Harta Karun Rahasia 🎁</h2>
+        <div class="treasure-container">
+            <div class="treasure-chest locked" id="treasureChest" onclick="toggleTreasureMode()">🎁</div>
+            <p class="treasure-prompt">Masukkan PIN 4 digit untuk membuka pesan spesial akhir tahun:</p>
+            
+            <div class="pin-input-group" id="pinInputGroup">
+                <input type="password" class="pin-input" id="pin1" maxlength="1" oninput="moveFocus(this, 'pin2')" onkeydown="handlePinKeydown(event, 'pin1')">
+                <input type="password" class="pin-input" id="pin2" maxlength="1" oninput="moveFocus(this, 'pin3')" onkeydown="handlePinKeydown(event, 'pin2')">
+                <input type="password" class="pin-input" id="pin3" maxlength="1" oninput="moveFocus(this, 'pin4')" onkeydown="handlePinKeydown(event, 'pin3')">
+                <input type="password" class="pin-input" id="pin4" maxlength="1" oninput="checkPinComplete()" onkeydown="handlePinKeydown(event, 'pin4')">
+            </div>
+
+            <button class="unlock-btn" onclick="unlockTreasure()">Buka Peti Rahasia</button>
+        </div>
+    </section>
+
+    <!-- ===== AUDIO PLAYER ===== -->
+    <div class="audio-player">
+        <div class="player-header">
+            <div class="player-icon">
+                <i class="fas fa-music"></i>
+            </div>
+            <div class="player-info">
+                <div class="player-title" id="playerTitle">If I Had A Gun</div>
+                <div class="player-artist" id="playerArtist">Noel Gallagher</div>
+            </div>
+        </div>
+
+        <div class="player-controls">
+            <button class="player-btn" onclick="previousTrack()">
+                <i class="fas fa-step-backward"></i>
+            </button>
+            <button class="player-btn play-pause" onclick="togglePlay()" id="playPauseBtn">
+                <i class="fas fa-play"></i>
+            </button>
+            <button class="player-btn" onclick="nextTrack()">
+                <i class="fas fa-step-forward"></i>
+            </button>
+        </div>
+
+        <div class="player-progress">
+            <div class="progress-bar" onclick="seekAudio(event)">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="player-time">
+            <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+        </div>
+
+        <div class="volume-control">
+            <i class="fas fa-volume-down" style="color: var(--ocean-medium); font-size: 0.9rem;"></i>
+            <input type="range" id="volumeControl" min="0" max="100" value="70" oninput="changeVolume(this.value)">
+            <i class="fas fa-volume-up" style="color: var(--ocean-medium); font-size: 0.9rem;"></i>
+        </div>
+
+        <audio id="audioPlayer" style="display: none;">
+            <source src="music/If I had a gun.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- ===== LIGHTBOX ===== -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+            <img class="lightbox-img" id="lightboxImg" src="" alt="Foto diperbesar">
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>&copy; 2024 12 Bulan Bersamamu. Dibuat dengan ❤️ untuk merayakan cinta dan kenangan indah.</p>
+    </footer>
+
+    <script>
+        // ========== GALLERY FUNCTIONS ==========
+        function initializeGalleries() {
+            for (let i = 1; i <= 12; i++) {
+                updateGalleryDisplay(`gallery-${i}`);
+            }
+        }
+
+        function updateGalleryDisplay(galleryId) {
+            const slider = document.getElementById(galleryId);
+            const dots = document.getElementById(`dots-${galleryId.split('-')[1]}`);
+            const slides = slider.querySelectorAll('.gallery-slide');
+            const slideCount = slides.length;
+            const currentIndex = Array.from(slider.parentElement.children).indexOf(slider);
+            
+            let index = 0;
+            for (let slide of slides) {
+                slide.style.display = 'flex';
+            }
+        }
+
+        function nextSlide(galleryId) {
+            const slider = document.getElementById(galleryId);
+            const slides = slider.querySelectorAll('.gallery-slide');
+            const slideCount = slides.length;
+            
+            const computedStyle = window.getComputedStyle(slider);
+            const matrix = computedStyle.transform.match(/matrix\((.+)\)/);
+            const currentTranslate = matrix ? parseInt(matrix[1].split(', ')[4]) : 0;
+            const nextTranslate = currentTranslate - (100 / slideCount);
+            
+            const currentIndex = Math.round(Math.abs(currentTranslate) / (100 / slideCount));
+            const newIndex = (currentIndex + 1) % slideCount;
+            
+            slider.style.transform = `translateX(-${newIndex * 100}%)`;
+            updateDots(galleryId.split('-')[1], newIndex);
+        }
+
+        function prevSlide(galleryId) {
+            const slider = document.getElementById(galleryId);
+            const slides = slider.querySelectorAll('.gallery-slide');
+            const slideCount = slides.length;
+            
+            const computedStyle = window.getComputedStyle(slider);
+            const matrix = computedStyle.transform.match(/matrix\((.+)\)/);
+            const currentTranslate = matrix ? parseInt(matrix[1].split(', ')[4]) : 0;
+            
+            const currentIndex = Math.round(Math.abs(currentTranslate) / (100 / slideCount));
+            const newIndex = (currentIndex - 1 + slideCount) % slideCount;
+            
+            slider.style.transform = `translateX(-${newIndex * 100}%)`;
+            updateDots(galleryId.split('-')[1], newIndex);
+        }
+
+        function goToSlide(galleryId, index) {
+            const slider = document.getElementById(galleryId);
+            const slides = slider.querySelectorAll('.gallery-slide');
+            const slideCount = slides.length;
+            const validIndex = index % slideCount;
+            
+            slider.style.transform = `translateX(-${validIndex * 100}%)`;
+            updateDots(galleryId.split('-')[1], validIndex);
+        }
+
+        function updateDots(month, index) {
+            const dots = document.getElementById(`dots-${month}`).querySelectorAll('.gallery-dot');
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        // ========== LIGHTBOX FUNCTIONS ==========
+        function openLightbox(imgSrc) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            lightboxImg.src = imgSrc;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        // ========== TREASURE CHEST FUNCTIONS ==========
+        function moveFocus(current, nextId) {
+            if (current.value.length === 1) {
+                document.getElementById(nextId).focus();
+            }
+        }
+
+        function handlePinKeydown(event, currentId) {
+            if (event.key === 'Backspace') {
+                const currentInput = document.getElementById(currentId);
+                if (currentInput.value === '') {
+                    const prevId = ['pin1', 'pin2', 'pin3', 'pin4'][['pin1', 'pin2', 'pin3', 'pin4'].indexOf(currentId) - 1];
+                    if (prevId) {
+                        const prevInput = document.getElementById(prevId);
+                        prevInput.focus();
+                        prevInput.value = '';
+                    }
+                }
+            }
+        }
+
+        function checkPinComplete() {
+            const pin1 = document.getElementById('pin1').value;
+            const pin2 = document.getElementById('pin2').value;
+            const pin3 = document.getElementById('pin3').value;
+            const pin4 = document.getElementById('pin4').value;
+
+            if (pin1 && pin2 && pin3 && pin4) {
+                // Auto-check on complete
+            }
+        }
+
+        function unlockTreasure() {
+            const pin1 = document.getElementById('pin1').value;
+            const pin2 = document.getElementById('pin2').value;
+            const pin3 = document.getElementById('pin3').value;
+            const pin4 = document.getElementById('pin4').value;
+
+            const enteredPin = pin1 + pin2 + pin3 + pin4;
+            // EDIT DI SINI: Ubah PIN (default adalah 1234)
+            const correctPin = '1234';
+
+            if (enteredPin === correctPin) {
+                document.getElementById('pinInputGroup').style.display = 'none';
+                document.querySelector('.unlock-btn').style.display = 'none';
+                document.getElementById('treasureChest').style.display = 'none';
+                window.location.href = 'tulip-flower.html';
+                return;
+            } else {
+                // Error animation
+                const inputs = document.querySelectorAll('.pin-input');
+                inputs.forEach(input => {
+                    input.classList.add('error');
+                    setTimeout(() => input.classList.remove('error'), 400);
+                });
+                
+                // Clear inputs
+                document.getElementById('pin1').value = '';
+                document.getElementById('pin2').value = '';
+                document.getElementById('pin3').value = '';
+                document.getElementById('pin4').value = '';
+                document.getElementById('pin1').focus();
+            }
+        }
+
+        function toggleTreasureMode() {
+            const inputs = document.querySelectorAll('.pin-input');
+            inputs[0].focus();
+        }
+
+        // ========== AUDIO PLAYER FUNCTIONS ==========
+        const audio = document.getElementById('audioPlayer');
+        const playerTitle = document.getElementById('playerTitle');
+        const playerArtist = document.getElementById('playerArtist');
+        const tracks = [
+            { src: 'music/If I had a gun.mp3', title: 'If I Had A Gun', artist: 'Noel Gallagher' },
+            { src: 'music/Alexandra.mp3', title: 'Alexandra', artist: 'Reality Club' },
+            { src: 'music/Celengan Rindu.mp3', title: 'Celengan Rindu', artist: 'Andmesh Kamaleng' }
+        ];
+        let isPlaying = false;
+        let currentTrackIndex = 0;
+
+        audio.volume = 0.7;
+
+        function loadTrack(index, shouldPlay = false) {
+            currentTrackIndex = (index + tracks.length) % tracks.length;
+            const track = tracks[currentTrackIndex];
+            audio.src = track.src;
+            playerTitle.textContent = track.title;
+            playerArtist.textContent = track.artist;
+            audio.load();
+
+            if (shouldPlay) {
+                audio.play().catch(() => {});
+            }
+        }
+
+        function togglePlay() {
+            const playPauseBtn = document.getElementById('playPauseBtn');
+            
+            if (audio.paused) {
+                audio.play();
+                isPlaying = true;
+                playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            } else {
+                audio.pause();
+                isPlaying = false;
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+            }
+        }
+
+        function changeVolume(value) {
+            audio.volume = value / 100;
+        }
+
+        function seekAudio(event) {
+            const progressBar = event.currentTarget;
+            const clickX = event.offsetX;
+            const width = progressBar.offsetWidth;
+            const duration = audio.duration;
+            
+            audio.currentTime = (clickX / width) * duration;
+        }
+
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return '0:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        audio.addEventListener('timeupdate', () => {
+            const currentTime = document.getElementById('currentTime');
+            const duration = document.getElementById('duration');
+            const progressFill = document.getElementById('progressFill');
+            
+            currentTime.textContent = formatTime(audio.currentTime);
+            duration.textContent = formatTime(audio.duration);
+            
+            if (audio.duration) {
+                progressFill.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+            }
+        });
+
+        function previousTrack() {
+            loadTrack(currentTrackIndex - 1, isPlaying);
+        }
+
+        function nextTrack() {
+            loadTrack(currentTrackIndex + 1, isPlaying);
+        }
+
+        // ========== CELEBRATION ANIMATION ==========
+        function triggerCelebration() {
+            // Create bubbles effect
+            createBubbles();
+            
+            // Trigger confetti
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#2a8fa3', '#ff9a76', '#d4af37', '#4db8d5'],
+                shapes: ['circle'],
+                gravity: 0.5,
+                scalar: 1.2,
+                drift: 0
+            });
+
+            setTimeout(() => {
+                confetti({
+                    particleCount: 50,
+                    spread: 180,
+                    origin: { y: 0.3 },
+                    colors: ['#2a8fa3', '#ff9a76', '#d4af37'],
+                    shapes: ['star'],
+                });
+            }, 200);
+        }
+
+        function createBubbles() {
+            for (let i = 0; i < 20; i++) {
+                const bubble = document.createElement('div');
+                bubble.style.cssText = `
+                    position: fixed;
+                    bottom: ${Math.random() * 20}px;
+                    left: ${Math.random() * 100}%;
+                    width: ${Math.random() * 30 + 10}px;
+                    height: ${bubble.style.width};
+                    background: radial-gradient(circle at 30% 30%, rgba(168, 224, 240, 0.8), rgba(42, 143, 163, 0.3));
+                    border-radius: 50%;
+                    pointer-events: none;
+                    animation: bubbleRise ${Math.random() * 3 + 2}s infinite ease-in;
+                    z-index: 50;
+                `;
+                document.body.appendChild(bubble);
+
+                setTimeout(() => bubble.remove(), 5000);
+            }
+        }
+
+        // Add bubble animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes bubbleRise {
+                0% {
+                    transform: translateY(0) translateX(0);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(-${window.innerHeight}px) translateX(${Math.random() * 100 - 50}px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            initializeGalleries();
+            document.getElementById('volumeControl').value = 70;
+            loadTrack(0);
+        });
+    </script>
+</body>
+</html>
+
