@@ -2,49 +2,180 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Website ucapan ulang tahun dengan tema laut dan interaksi modern." />
-    <title>Happy Birthday Keisya Azzahra</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Halaman ulang tahun bertema laut untuk Keisya Azzahra." />
+    <title>Selamat Ulang Tahun, Keisya Azzahra</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐠</text></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="ocean-bg">
+    <div class="ocean-bg" aria-hidden="true">
+      <div class="sun-rays"></div>
+      <div class="water-caustics"></div>
+
+      <!-- Rising bubbles -->
       <div class="bubble bubble-1"></div>
       <div class="bubble bubble-2"></div>
       <div class="bubble bubble-3"></div>
       <div class="bubble bubble-4"></div>
       <div class="bubble bubble-5"></div>
       <div class="bubble bubble-6"></div>
-      <div class="fish fish-left"></div>
-      <div class="fish fish-right"></div>
-      <div class="jellyfish jellyfish-left" aria-hidden="true"></div>
-      <div class="jellyfish jellyfish-right" aria-hidden="true"></div>
-      <div class="starfish starfish-left" aria-hidden="true"></div>
-      <div class="starfish starfish-right" aria-hidden="true"></div>
+      <div class="bubble bubble-7"></div>
+      <div class="bubble bubble-8"></div>
+
+      <!-- Swimming Reef Fish (SVG) -->
+      <svg class="sea-creature fish-clown" viewBox="0 0 140 76" fill="none">
+        <g class="tail-wag">
+          <path d="M104 38 L134 18 C130 30 130 46 134 58 Z" fill="#f58a4b" />
+          <path d="M110 38 L131 24 C128 32 128 44 131 52 Z" fill="#ffd29d" opacity="0.65" />
+        </g>
+        <path d="M52 14 C68 4 86 8 92 22 C76 22 62 20 52 14 Z" fill="#f17b3d" />
+        <path d="M58 60 C72 68 86 64 90 54 C76 54 64 56 58 60 Z" fill="#f17b3d" />
+        <ellipse cx="62" cy="38" rx="48" ry="23" fill="url(#clownGrad)" />
+        <path d="M40 17 C46 30 46 46 40 59 C47 60 53 60 58 58 C64 46 64 30 58 18 C52 16 46 16 40 17 Z" fill="#fff7ee" opacity="0.92" />
+        <path d="M77 19 C81 30 81 46 77 57 C83 55 88 53 91 50 C94 42 94 34 91 26 C87 23 82 21 77 19 Z" fill="#fff7ee" opacity="0.88" />
+        <circle cx="29" cy="33" r="4.5" fill="#0d2238" />
+        <circle cx="27.5" cy="31.5" r="1.6" fill="#ffffff" />
+        <defs>
+          <linearGradient id="clownGrad" x1="14" y1="20" x2="110" y2="55" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ffab66" />
+            <stop offset="1" stop-color="#e86332" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <svg class="sea-creature fish-tang" viewBox="0 0 150 86" fill="none">
+        <g class="tail-wag">
+          <path d="M110 43 L145 20 C138 34 138 52 145 66 Z" fill="#f5d15c" />
+        </g>
+        <path d="M48 16 C70 2 96 10 104 28 C84 26 64 22 48 16 Z" fill="#2d9cdb" />
+        <path d="M52 70 C72 82 96 74 102 58 C82 60 66 64 52 70 Z" fill="#1e7bb5" />
+        <ellipse cx="64" cy="43" rx="52" ry="27" fill="url(#tangGrad)" />
+        <path d="M36 22 C58 24 82 32 104 43 C80 42 54 38 36 22 Z" fill="#0c2c52" opacity="0.55" />
+        <path d="M62 47 C74 44 86 48 92 55 C80 58 68 55 62 47 Z" fill="#f7da74" opacity="0.9" />
+        <circle cx="28" cy="37" r="4.6" fill="#0a2038" />
+        <circle cx="26.5" cy="35.5" r="1.6" fill="#ffffff" />
+        <defs>
+          <linearGradient id="tangGrad" x1="12" y1="18" x2="116" y2="66" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#60d5ff" />
+            <stop offset="0.55" stop-color="#2286d1" />
+            <stop offset="1" stop-color="#144f91" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <svg class="sea-creature fish-angel" viewBox="0 0 120 82" fill="none">
+        <g class="tail-wag">
+          <path d="M88 41 L114 23 C109 34 109 48 114 59 Z" fill="#7be2d8" opacity="0.88" />
+        </g>
+        <path d="M44 10 C62 0 78 12 82 28 C66 25 54 20 44 10 Z" fill="#4ecdc4" />
+        <path d="M44 72 C62 82 78 70 82 54 C66 57 54 62 44 72 Z" fill="#32a8a0" />
+        <ellipse cx="52" cy="41" rx="38" ry="23" fill="url(#angelGrad)" />
+        <path d="M44 19 C49 34 49 48 44 63" stroke="#f7e39c" stroke-width="5.5" stroke-linecap="round" opacity="0.72" />
+        <path d="M63 22 C67 35 67 47 63 60" stroke="#f7e39c" stroke-width="4.5" stroke-linecap="round" opacity="0.58" />
+        <circle cx="27" cy="36" r="3.8" fill="#092136" />
+        <circle cx="25.8" cy="34.8" r="1.4" fill="#ffffff" />
+        <defs>
+          <linearGradient id="angelGrad" x1="14" y1="20" x2="90" y2="62" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#9cf2ea" />
+            <stop offset="1" stop-color="#2396a3" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <!-- Small fish school silhouette -->
+      <svg class="sea-creature fish-school" viewBox="0 0 180 70" fill="none">
+        <g fill="#bfefff" opacity="0.42">
+          <path d="M18 22 C28 15 40 16 48 22 C40 28 28 29 18 22 Z M46 22 L57 15 L55 22 L57 29 Z" />
+          <path d="M62 44 C73 36 86 37 95 44 C86 51 73 52 62 44 Z M93 44 L105 37 L103 44 L105 51 Z" />
+          <path d="M108 18 C117 12 128 13 135 18 C128 23 117 24 108 18 Z M133 18 L143 12 L141 18 L143 24 Z" />
+          <path d="M126 50 C135 44 146 45 153 50 C146 55 135 56 126 50 Z M151 50 L161 44 L159 50 L161 56 Z" />
+        </g>
+      </svg>
+
+      <!-- Playful Shrimp accent (personal touch!) -->
+      <svg class="sea-creature shrimp-swimmer" viewBox="0 0 110 68" fill="none">
+        <path d="M26 24 C14 14 6 12 2 14" stroke="#ffb899" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M28 28 C16 24 8 24 4 27" stroke="#ffb899" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M24 30 C32 16 56 14 74 24 C86 30 92 40 86 48 C81 54 71 53 67 47 C64 41 68 35 61 32 C50 28 36 33 28 38 Z" fill="url(#shrimpGrad)" />
+        <path d="M44 20 C48 26 48 32 45 35 M57 20 C61 26 60 32 57 35 M70 25 C73 31 72 37 68 40" stroke="#ffe1d1" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+        <path d="M84 47 L98 44 L94 53 L100 58 L84 53 Z" fill="#ff7f66" />
+        <circle cx="31" cy="27" r="2.6" fill="#162238" />
+        <circle cx="30.2" cy="26.2" r="0.9" fill="#ffffff" />
+        <defs>
+          <linearGradient id="shrimpGrad" x1="24" y1="16" x2="90" y2="54" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ffc3a6" />
+            <stop offset="1" stop-color="#f26b5b" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <!-- Translucent SVG Jellyfish -->
+      <svg class="sea-creature jelly jelly-left" viewBox="0 0 90 130" fill="none">
+        <path d="M12 46 C12 18 78 18 78 46 C78 55 66 56 58 53 C50 50 40 50 32 53 C24 56 12 55 12 46 Z" fill="url(#jellyGrad1)" />
+        <path d="M24 52 C20 74 30 88 23 116" stroke="rgba(255,214,234,0.65)" stroke-width="2.4" stroke-linecap="round" />
+        <path d="M38 52 C42 78 33 96 40 122" stroke="rgba(182,235,255,0.68)" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M52 52 C48 76 58 92 51 120" stroke="rgba(255,214,234,0.6)" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M66 52 C70 72 60 88 67 112" stroke="rgba(182,235,255,0.58)" stroke-width="2" stroke-linecap="round" />
+        <defs>
+          <linearGradient id="jellyGrad1" x1="12" y1="18" x2="78" y2="56" gradientUnits="userSpaceOnUse">
+            <stop stop-color="rgba(255, 198, 226, 0.72)" />
+            <stop offset="1" stop-color="rgba(136, 214, 255, 0.56)" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <svg class="sea-creature jelly jelly-right" viewBox="0 0 90 130" fill="none">
+        <path d="M12 46 C12 18 78 18 78 46 C78 55 66 56 58 53 C50 50 40 50 32 53 C24 56 12 55 12 46 Z" fill="url(#jellyGrad2)" />
+        <path d="M26 52 C22 72 32 88 26 112" stroke="rgba(176,238,255,0.62)" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M45 52 C49 78 39 95 46 120" stroke="rgba(255,214,234,0.64)" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M64 52 C68 72 58 88 64 110" stroke="rgba(176,238,255,0.55)" stroke-width="2" stroke-linecap="round" />
+        <defs>
+          <linearGradient id="jellyGrad2" x1="12" y1="18" x2="78" y2="56" gradientUnits="userSpaceOnUse">
+            <stop stop-color="rgba(164, 232, 255, 0.68)" />
+            <stop offset="1" stop-color="rgba(255, 188, 220, 0.52)" />
+          </linearGradient>
+        </defs>
+      </svg>
     </div>
 
-    <div id="confetti-layer"></div>
+    <div id="confetti-layer" aria-hidden="true"></div>
+
+    <nav class="top-nav" aria-label="Navigasi halaman">
+      <a href="index.html" class="back-lotus-btn">
+        <span aria-hidden="true">←</span> Kembali ke Teratai
+      </a>
+      <span class="since-pill" id="days-together-pill">Sejak 21 Jan 2026</span>
+    </nav>
 
     <header class="hero section reveal">
-      <div class="hero-badge">Keisya Birthday Celebration</div>
       <div class="hero-card">
         <div class="profile-wrap">
-          <!-- EDIT DI SINI -->
-          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80" alt="Foto ulang tahun" class="profile-photo" />
+          <img
+            src="images/kenangan-4.jpg"
+            alt="Foto berdua kita"
+            class="profile-photo"
+          />
         </div>
 
         <p class="eyebrow">Selamat Ulang Tahun</p>
-        <!-- EDIT DI SINI -->
         <h1>Keisya Azzahra</h1>
-        <!-- EDIT DI SINI -->
-        <p class="subtitle">Semoga hari ini penuh warna, bahagia, dan banyak momen yang membekas seperti ombak yang tak pernah berhenti memberi senyuman.</p>
+        <p class="subtitle">
+          Semoga makin sehat, panjang umur, dan makin sering ketawa kenceng. Hari ini bebas pilih mau ke mana—asal ujungnya tetap ada menu udang di meja.
+        </p>
+
+        <ul class="profile-tags" aria-label="Hal-hal tentang kita">
+          <li><i class="fa-regular fa-calendar" aria-hidden="true"></i> 21 Jan 2026</li>
+          <li><i class="fa-solid fa-shrimp" aria-hidden="true"></i> Tim Makan Udang</li>
+          <li><i class="fa-solid fa-film" aria-hidden="true"></i> Laut Bercerita</li>
+        </ul>
 
         <div class="countdown-box">
-          <div class="countdown-title">Waktu Menuju Hari Spesial</div>
+          <div class="countdown-title" id="countdown-title">Hitung Mundur ke Harimu</div>
           <div class="countdown" id="countdown">
             <div class="time-block">
               <span id="days">00</span>
@@ -64,83 +195,94 @@
             </div>
           </div>
         </div>
-      </div>
 
-      <button id="surprise-button" class="surprise-btn" type="button">
-        <span class="bubble-icon"><i class="fa-solid fa-water"></i></span>
-        Buka Kejutan Laut!
-      </button>
+        <button id="surprise-button" class="surprise-btn" type="button">
+          <span class="bubble-icon" aria-hidden="true"><i class="fa-solid fa-water"></i></span>
+          Tebar Gelembung &amp; Konfeti
+        </button>
+        <p id="surprise-note" class="surprise-note" aria-live="polite"></p>
+      </div>
     </header>
 
     <main>
       <section class="story section reveal">
         <div class="section-heading">
-          <span class="mini-tag">Pesan Bahagia</span>
-          <h2>Untukmu, yang selalu menenangkan hati</h2>
+          <span class="mini-tag">Catatan Kecil</span>
+          <h2>Dari 21 Januari sampai hari ini</h2>
         </div>
 
         <div class="message-card">
           <p>
-            Hari ini bukan hanya soal bertambahnya umur, tapi juga tentang perjalanan indah yang telah kamu lalui.
-            Kamu adalah cahaya yang membawa ketenangan, keceriaan, dan semangat baru di setiap hari.
+            Waktu kita nonton <em>Laut Bercerita</em> bareng, habis filmnya selesai rasanya sempat hening sebentar. Kayak diingetin kalau punya seseorang yang bisa diajak pulang dan cerita hal apa pun itu bukan perkara sepele. Dari tanggal 21 Januari kemarin sampai hari ini, aku bersyukur banget orang itu kamu.
           </p>
           <p>
-            Semoga kamu selalu diberi kesehatan, kelapangan hati, dan keberanian untuk mengejar mimpi yang paling indah.
-            Selamat ulang tahun, semoga setiap langkahmu akan dibawa oleh keberuntungan dan kebahagiaan yang setinggi laut.
+            Di umur yang baru ini, doaku sederhana aja. Semoga kamu sehat terus, tidurmu nyenyak, pikiranmu gak gampang penuh, dan semua hal yang lagi kamu usahain pelan-pelan ketemu jalannya. Sisanya—nemenin kamu muter di rak novel, foto di pinggir kolam teratai, atau cari tempat makan udang paling enak—tenang, bagian itu masih punya aku.
           </p>
         </div>
       </section>
 
-      <section class="gallery section reveal">
+      <section class="gallery section reveal" aria-labelledby="gallery-heading">
         <div class="section-heading">
-          <span class="mini-tag">Jejak di Pasir</span>
-          <h2>Kenangan yang selalu menempel</h2>
+          <span class="mini-tag">6 Potret Pilihan</span>
+          <h2 id="gallery-heading">Kenangan yang selalu menempel</h2>
+          <p class="section-sub">Ketuk foto untuk melihat ukuran penuh</p>
         </div>
 
         <div class="gallery-grid">
-          <!-- EDIT DI SINI -->
-          <figure class="photo-card card-1">
-            <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=800&q=80" alt="Foto kenangan 1" />
-            <figcaption>Petualangan pertama</figcaption>
+          <figure class="photo-card card-1" tabindex="0" role="button" aria-label="Perbesar foto: Mode pahlawan di lorong toko mainan">
+            <div class="photo-frame">
+              <img src="images/kenangan-1.jpg" alt="Keisya mencoba topeng Spider-Man di toko mainan" loading="lazy" style="object-position: center 22%;" />
+            </div>
+            <figcaption>Mode pahlawan di lorong toko mainan</figcaption>
           </figure>
-          <!-- EDIT DI SINI -->
-          <figure class="photo-card card-2">
-            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80" alt="Foto kenangan 2" />
-            <figcaption>Cerita kecil yang indah</figcaption>
+
+          <figure class="photo-card card-2" tabindex="0" role="button" aria-label="Perbesar foto: Coba topi Chopper, langsung betah">
+            <div class="photo-frame">
+              <img src="images/kenangan-2.jpg" alt="Keisya mencoba topi Chopper merah di toko mainan" loading="lazy" style="object-position: center 26%;" />
+            </div>
+            <figcaption>Coba topi Chopper, langsung betah</figcaption>
           </figure>
-          <!-- EDIT DI SINI -->
-          <figure class="photo-card card-3">
-            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80" alt="Foto kenangan 3" />
-            <figcaption>Hari yang menyenangkan</figcaption>
+
+          <figure class="photo-card card-3" tabindex="0" role="button" aria-label="Perbesar foto: Kalau sudah ketemu rak novel, lupa waktu">
+            <div class="photo-frame">
+              <img src="images/kenangan-3.jpg" alt="Keisya melihat-lihat rak novel di toko buku" loading="lazy" style="object-position: center 20%;" />
+            </div>
+            <figcaption>Kalau sudah ketemu rak novel, lupa waktu</figcaption>
           </figure>
-          <!-- EDIT DI SINI -->
-          <figure class="photo-card card-4">
-            <img src="https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&w=800&q=80" alt="Foto kenangan 4" />
-            <figcaption>Biasanya selalu tertawa</figcaption>
+
+          <figure class="photo-card card-4" tabindex="0" role="button" aria-label="Perbesar foto: Foto berdua favorit, awalnya serius ujungnya ketawa">
+            <div class="photo-frame">
+              <img src="images/kenangan-4.jpg" alt="Selfie berdua di bawah kanopi putih" loading="lazy" style="object-position: center 28%;" />
+            </div>
+            <figcaption>Foto berdua favorit—awalnya serius, ujungnya ketawa</figcaption>
           </figure>
-          <!-- EDIT DI SINI -->
-          <figure class="photo-card card-5">
-            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80" alt="Foto kenangan 5" />
-            <figcaption>Waktu yang berharga</figcaption>
+
+          <figure class="photo-card card-5" tabindex="0" role="button" aria-label="Perbesar foto: Berhenti lama di rak Leila S. Chudori">
+            <div class="photo-frame">
+              <img src="images/kenangan-5.jpg" alt="Keisya membaca buku di depan rak Leila S. Chudori" loading="lazy" style="object-position: center 22%;" />
+            </div>
+            <figcaption>Berhenti lama di rak Leila S. Chudori</figcaption>
           </figure>
-          <!-- EDIT DI SINI -->
-          <figure class="photo-card card-6">
-            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=800&q=80" alt="Foto kenangan 6" />
-            <figcaption>Terima kasih sudah ada</figcaption>
+
+          <figure class="photo-card card-6" tabindex="0" role="button" aria-label="Perbesar foto: Jongkok lama cuma buat lihat teratai dari dekat">
+            <div class="photo-frame">
+              <img src="images/kenangan-6.jpg" alt="Keisya berjongkok di tepi kolam bunga teratai" loading="lazy" style="object-position: center 45%;" />
+            </div>
+            <figcaption>Jongkok lama cuma buat lihat teratai dari dekat</figcaption>
           </figure>
         </div>
       </section>
 
       <section class="treasure section reveal">
         <div class="treasure-box">
-          <div class="box-glow"></div>
+          <div class="box-glow" aria-hidden="true"></div>
           <div class="box-head">
-            <span class="box-icon"><i class="fa-solid fa-gem"></i></span>
+            <span class="box-icon" aria-hidden="true"><i class="fa-solid fa-gem"></i></span>
             <h3>Peti Harta Rahasia</h3>
           </div>
 
           <div class="chest-wrap">
-            <div class="chest" id="chest">
+            <div class="chest" id="chest" aria-hidden="true">
               <div class="chest-lid"></div>
               <div class="chest-body"></div>
               <div class="chest-lock">
@@ -150,12 +292,13 @@
           </div>
 
           <form id="treasure-form" class="treasure-form">
-            <label for="pin-input">Masukkan PIN 6 digit</label>
+            <label for="pin-input">Masukkan 6 digit tanggal kita mulai</label>
+            <p class="pin-hint">Format: DDMMYY (tanggal, bulan, dan 2 digit tahun)</p>
             <div class="pin-wrap">
-              <input id="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" aria-label="PIN" />
-              <button type="submit">Buka</button>
+              <input id="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off" aria-label="PIN 6 digit" />
+              <button type="submit">Buka Peti</button>
             </div>
-            <p id="treasure-message" class="treasure-message"></p>
+            <p id="treasure-message" class="treasure-message" aria-live="polite"></p>
           </form>
         </div>
       </section>
@@ -165,28 +308,38 @@
       <div class="player-card">
         <div class="player-header">
           <div>
-            <span class="mini-tag">Playlist </span>
-            <h3>Now Playing</h3>
+            <span class="mini-tag">Lagu Pilihan</span>
+            <h3>Sedang Diputar</h3>
           </div>
-          <button id="music-toggle" class="music-toggle" type="button" aria-label="Toggle music">
+          <button id="music-toggle" class="music-toggle" type="button" aria-label="Putar atau jeda musik">
             <i class="fa-solid fa-volume-high"></i>
           </button>
         </div>
 
         <div class="track-info">
-          <div class="track-art">🌊</div>
-          <div>
-            <p id="track-title">Deburan Ombak Selamat Ultah</p>
-            <small>Memorable Songs</small>
+          <div class="track-art" aria-hidden="true"><i class="fa-solid fa-water"></i></div>
+          <div class="track-meta">
+            <p id="track-title">If I Had A Gun</p>
+            <small id="track-artist">Noel Gallagher</small>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progress-bar" role="slider" aria-label="Posisi lagu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="time-row">
+            <span id="current-time">0:00</span>
+            <span id="duration-time">0:00</span>
           </div>
         </div>
 
         <audio id="audio-player" preload="metadata"></audio>
 
         <div class="controls">
-          <button id="prev-track" class="control-btn" type="button"><i class="fa-solid fa-backward-step"></i></button>
-          <button id="play-pause" class="play-btn" type="button"><i class="fa-solid fa-play"></i></button>
-          <button id="next-track" class="control-btn" type="button"><i class="fa-solid fa-forward-step"></i></button>
+          <button id="prev-track" class="control-btn" type="button" aria-label="Lagu sebelumnya"><i class="fa-solid fa-backward-step"></i></button>
+          <button id="play-pause" class="play-btn" type="button" aria-label="Putar atau jeda"><i class="fa-solid fa-play"></i></button>
+          <button id="next-track" class="control-btn" type="button" aria-label="Lagu selanjutnya"><i class="fa-solid fa-forward-step"></i></button>
         </div>
 
         <div class="volume-control">
@@ -196,18 +349,15 @@
         </div>
 
         <ul class="playlist" id="playlist">
-          <!-- EDIT DI SINI -->
-          <li class="playlist-item active" data-src="music/If I had a gun.mp3" data-title="If I Had A Gun">
+          <li class="playlist-item active" data-src="music/If I had a gun.mp3" data-title="If I Had A Gun" data-artist="Noel Gallagher">
             <span>If I Had A Gun</span>
             <small>Noel Gallagher</small>
           </li>
-          <!-- EDIT DI SINI -->
-          <li class="playlist-item" data-src="music/Alexandra.mp3" data-title="Alexandra">
+          <li class="playlist-item" data-src="music/Alexandra.mp3" data-title="Alexandra" data-artist="Reality Club">
             <span>Alexandra</span>
             <small>Reality Club</small>
           </li>
-          <!-- EDIT DI SINI -->
-          <li class="playlist-item" data-src="music/Celengan Rindu.mp3" data-title="Celengan Rindu">
+          <li class="playlist-item" data-src="music/Celengan Rindu.mp3" data-title="Celengan Rindu" data-artist="Andmesh Kamaleng">
             <span>Celengan Rindu</span>
             <small>Andmesh Kamaleng</small>
           </li>
@@ -216,9 +366,46 @@
     </section>
 
     <footer class="footer reveal">
-      <p class="footer-line">“Sampai jumpa di hari-hari menyenangkan lainnya.”</p>
-      <span class="footer-sign">With love, Keisya</span>
+      <p class="footer-line">“Habis ini kita cari tempat makan udang yang enak lagi, ya.”</p>
+      <span class="footer-sign">Untuk Keisya • Sejak 21 Januari 2026</span>
     </footer>
+
+    <!-- Seabed Coral & Kelp Footer Illustration -->
+    <div class="seabed" aria-hidden="true">
+      <svg viewBox="0 0 1440 180" preserveAspectRatio="none" fill="none">
+        <path d="M0 120 Q240 72 480 112 T960 104 T1440 118 L1440 180 L0 180 Z" fill="#04192e" />
+        <path d="M0 142 Q320 104 680 136 T1440 128 L1440 180 L0 180 Z" fill="#031222" />
+        <!-- Left Kelp -->
+        <g class="kelp-sway" stroke="#186b72" stroke-width="7" stroke-linecap="round">
+          <path d="M90 175 C78 140 102 110 88 74" />
+          <path d="M114 175 C126 144 106 118 118 88" stroke="#22868c" stroke-width="5" />
+          <path d="M138 175 C128 152 146 130 136 106" stroke="#135661" stroke-width="5" />
+        </g>
+        <!-- Coral left -->
+        <path d="M230 175 L230 136 M230 152 L212 134 M230 148 L248 132 M212 134 L204 118 M248 132 L256 118" stroke="#e47b64" stroke-width="6" stroke-linecap="round" opacity="0.72" />
+        <!-- Right Kelp -->
+        <g class="kelp-sway-alt" stroke="#186b72" stroke-width="7" stroke-linecap="round">
+          <path d="M1320 175 C1334 138 1308 108 1324 70" />
+          <path d="M1292 175 C1280 146 1300 120 1288 92" stroke="#22868c" stroke-width="5" />
+        </g>
+        <!-- Coral right -->
+        <path d="M1170 175 L1170 138 M1170 154 L1152 136 M1170 148 L1190 134 M1190 134 L1200 118" stroke="#f09973" stroke-width="6" stroke-linecap="round" opacity="0.68" />
+        <!-- Seabed starfish -->
+        <path d="M720 148 L724 157 L734 158 L727 164 L729 174 L720 169 L711 174 L713 164 L706 158 L716 157 Z" fill="#f38e6d" opacity="0.75" />
+      </svg>
+    </div>
+
+    <!-- Photo Lightbox Modal -->
+    <div class="lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+      <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+      <div class="lightbox-dialog">
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Tutup foto">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="" />
+        <p id="lightbox-caption"></p>
+      </div>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
     <script src="script.js"></script>

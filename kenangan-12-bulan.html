@@ -35,10 +35,10 @@
     <header class="header">
         <div class="header-content">
             <!-- EDIT DI SINI: Ubah judul utama -->
-            <h1>✨ 12 Bulan Bersamamu ✨</h1>
+            <h1>Sejak 21 Januari 2026</h1>
             <!-- EDIT DI SINI: Ubah subjudul -->
-            <p class="header-subtitle">Perjalanan Indah Selama 12 Bulan Penuh Kenangan Manis</p>
-            <button class="celebrate-btn" onclick="triggerCelebration()">🎉 Rayakan 12 Bulan Kami! 🎉</button>
+            <p class="header-subtitle">Catatan kecil dari awal kita mulai sampai hari ulang tahunmu</p>
+            <button class="celebrate-btn" onclick="triggerCelebration()">Rayakan Hari Ini</button>
         </div>
     </header>
 
@@ -77,10 +77,10 @@
                 </div>
                 <div class="month-content">
                     <!-- EDIT DI SINI: Ubah judul momen bulan ini -->
-                    <div class="month-title">Awal Tahun Baru</div>
+                    <div class="month-title">21 Januari — Hari Pertama</div>
                     <!-- EDIT DI SINI: Ubah cerita/deskripsi bulan ini -->
                     <div class="month-story">
-                        Cerita indah dimulai di awal tahun. Tuliskan momen spesial, kejadian berkesan, atau pesan manis yang ingin Anda kenang dari bulan Januari.
+                        Hari semuanya resmi dimulai. Dari obrolan biasa sampai akhirnya jalan bareng terus.
                     </div>
                 </div>
             </div>
@@ -477,7 +477,7 @@
         <h2 class="treasure-title">🎁 Peti Harta Karun Rahasia 🎁</h2>
         <div class="treasure-container">
             <div class="treasure-chest locked" id="treasureChest" onclick="toggleTreasureMode()">🎁</div>
-            <p class="treasure-prompt">Masukkan PIN 4 digit untuk membuka pesan spesial akhir tahun:</p>
+            <p class="treasure-prompt">Masukkan 4 digit tanggal &amp; bulan kita mulai (DDMM) untuk kembali ke halaman teratai:</p>
             
             <div class="pin-input-group" id="pinInputGroup">
                 <input type="password" class="pin-input" id="pin1" maxlength="1" oninput="moveFocus(this, 'pin2')" onkeydown="handlePinKeydown(event, 'pin1')">
@@ -545,7 +545,7 @@
 
     <!-- ===== FOOTER ===== -->
     <footer>
-        <p>&copy; 2024 12 Bulan Bersamamu. Dibuat dengan ❤️ untuk merayakan cinta dan kenangan indah.</p>
+        <p>Untuk Keisya • Sejak 21 Januari 2026</p>
     </footer>
 
     <script>
@@ -679,8 +679,8 @@
             const pin4 = document.getElementById('pin4').value;
 
             const enteredPin = pin1 + pin2 + pin3 + pin4;
-            // EDIT DI SINI: Ubah PIN (default adalah 1234)
-            const correctPin = '1234';
+            // EDIT DI SINI: Ubah PIN (tanggal & bulan jadian: 2101)
+            const correctPin = '2101';
 
             if (enteredPin === correctPin) {
                 document.getElementById('pinInputGroup').style.display = 'none';

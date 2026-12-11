@@ -1,142 +1,392 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lotus for her 🪷</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>A Lotus for Keisya</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪷</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
-    background: radial-gradient(circle at center, #1b1024 0%, #090814 60%, #020308 100%);
-    font-family: 'Georgia', 'Times New Roman', serif;
+  :root {
+    --lotus-bg: #05070f;
+    --card-bg: rgba(16, 10, 24, 0.78);
+    --card-border: rgba(255, 192, 220, 0.3);
+    --pink-soft: #ffd0e5;
+    --pink-warm: #f8a4cb;
+    --gold-soft: #f5d896;
+    --text-main: #f9edf3;
+    --text-muted: rgba(249, 237, 243, 0.78);
   }
-  canvas {
-    position: absolute;
-    top: 0;
-    left: 0;
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
     width: 100%;
     height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #1b1024 0%, #090814 60%, #020308 100%);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: var(--text-main);
+    -webkit-tap-highlight-color: transparent;
   }
-  .lotus-letter {
-    position: absolute;
-    z-index: 2;
-    left: 50%;
-    bottom: 3.5vh;
-    width: min(580px, calc(100% - 32px));
-    padding: 20px 26px 22px;
-    transform: translateX(-50%);
-    color: #ffeef5;
-    text-align: center;
-    background: rgba(18, 9, 24, 0.74);
-    border: 1px solid rgba(255, 182, 213, 0.36);
-    border-radius: 18px;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.42), 0 0 28px rgba(244, 114, 182, 0.14);
+
+  canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: manipulation;
+  }
+
+  .top-controls {
+    position: fixed;
+    top: max(14px, env(safe-area-inset-top));
+    left: max(14px, env(safe-area-inset-left));
+    right: max(14px, env(safe-area-inset-right));
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    pointer-events: none;
+  }
+
+  .tap-hint {
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    letter-spacing: 0.02em;
+    color: rgba(255, 234, 244, 0.8);
+    background: rgba(12, 10, 22, 0.45);
+    border: 1px solid rgba(255, 200, 224, 0.18);
     backdrop-filter: blur(8px);
     opacity: 0;
-    animation: letterReveal 1.2s ease 5.2s forwards;
+    animation: fadeHint 1s ease 1.4s forwards;
   }
-  .lotus-letter h1 {
+
+  .toggle-letter-btn {
+    pointer-events: auto;
+    min-height: 44px;
+    padding: 0 15px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 200, 224, 0.3);
+    background: rgba(18, 11, 26, 0.65);
+    color: var(--pink-soft);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: background 0.2s ease, transform 0.2s ease, opacity 0.25s ease;
+    opacity: 0;
+    animation: fadeHint 0.8s ease 3.8s forwards;
+  }
+
+  .toggle-letter-btn:hover,
+  .toggle-letter-btn:focus-visible {
+    background: rgba(34, 20, 48, 0.85);
+    outline: 2px solid var(--pink-warm);
+    outline-offset: 2px;
+  }
+
+  .lotus-letter {
+    position: fixed;
+    z-index: 3;
+    left: 50%;
+    bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px));
+    width: min(560px, calc(100% - 28px));
+    max-height: min(52dvh, 360px);
+    overflow-y: auto;
+    padding: 20px 24px 22px;
+    transform: translate(-50%, 16px);
+    color: var(--text-main);
+    text-align: center;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48), 0 0 28px rgba(244, 114, 182, 0.14);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .lotus-letter.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+  }
+
+  .lotus-letter.is-hidden {
+    opacity: 0;
+    transform: translate(-50%, 24px);
+    pointer-events: none;
+  }
+
+  .letter-date {
+    display: inline-block;
     margin-bottom: 8px;
-    color: #ffc2dc;
-    font-size: clamp(1.35rem, 3.8vw, 1.9rem);
-    font-weight: normal;
-    letter-spacing: 0.3px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    background: rgba(245, 216, 150, 0.12);
+    border: 1px solid rgba(245, 216, 150, 0.25);
   }
+
+  .lotus-letter h1 {
+    margin-bottom: 10px;
+    color: var(--pink-soft);
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(1.25rem, 4.4vw, 1.85rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
   .lotus-letter p {
-    font-size: clamp(0.84rem, 2vw, 0.98rem);
-    line-height: 1.7;
-    color: #fbe7f0;
+    font-size: clamp(0.84rem, 2.3vw, 0.96rem);
+    line-height: 1.68;
+    color: var(--text-main);
   }
+
+  .lotus-letter em {
+    color: var(--pink-soft);
+    font-style: italic;
+  }
+
+  .letter-actions {
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+  }
+
   .next-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
-    margin-top: 16px;
-    padding: 10px 22px;
+    min-height: 44px;
+    padding: 11px 22px;
     border-radius: 999px;
     text-decoration: none;
-    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-size: 0.9rem;
-    font-weight: 600;
+    font-weight: 700;
     color: #1f0d1b;
-    background: linear-gradient(135deg, #ffd1e6 0%, #ff9ec7 55%, #ffd98e 100%);
-    box-shadow: 0 6px 20px rgba(255, 140, 190, 0.32);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    background: linear-gradient(135deg, #ffd8ea 0%, #ffa7cd 55%, #f8dc94 100%);
+    box-shadow: 0 8px 22px rgba(255, 140, 190, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
   }
-  .next-btn:hover {
+
+  .next-btn:hover,
+  .next-btn:focus-visible {
     transform: translateY(-2px);
-    box-shadow: 0 10px 26px rgba(255, 158, 199, 0.48);
+    box-shadow: 0 12px 26px rgba(255, 158, 199, 0.45);
     filter: brightness(1.04);
+    outline: 2px solid #fff0f6;
+    outline-offset: 2px;
   }
+
   .next-btn:active {
     transform: translateY(0);
   }
-  @keyframes letterReveal {
-    from { opacity: 0; transform: translate(-50%, 16px); }
-    to { opacity: 1; transform: translate(-50%, 0); }
+
+  @keyframes fadeHint {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
   }
+
   @media (max-width: 600px) {
+    .tap-hint {
+      font-size: 0.72rem;
+      padding: 7px 11px;
+    }
+
     .lotus-letter {
-      bottom: 2vh;
-      padding: 16px 18px 18px;
+      width: calc(100% - 22px);
+      padding: 16px 16px 18px;
+      border-radius: 18px;
+      bottom: max(12px, calc(env(safe-area-inset-bottom) + 8px));
     }
+
     .lotus-letter p {
-      line-height: 1.55;
+      line-height: 1.58;
     }
+
     .next-btn {
+      width: 100%;
+      font-size: 0.88rem;
+    }
+  }
+
+  @media (max-height: 540px) {
+    .lotus-letter {
+      max-height: 56dvh;
+      padding: 14px 16px 16px;
+    }
+
+    .lotus-letter h1 {
+      margin-bottom: 6px;
+    }
+
+    .letter-actions {
       margin-top: 12px;
-      padding: 9px 18px;
-      font-size: 0.85rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tap-hint,
+    .toggle-letter-btn {
+      animation: none;
+      transition: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    .lotus-letter {
+      animation: none;
+      transition: none;
     }
   }
 </style>
 </head>
 <body>
 
-<canvas id="c"></canvas>
+<canvas id="c" aria-label="Animated blooming lotus pond at night"></canvas>
 
-<section class="lotus-letter" aria-labelledby="letter-title">
-  <h1 id="letter-title">Pesan Spesial Untukmu</h1>
-  <p>Terima kasih telah menemani kami dalam perjalanan indah selama 12 bulan ini. Setiap momen, setiap tawa, dan setiap kenangan yang kita bagikan menjadi harta karun yang paling berharga. Semoga tahun depan membawa lebih banyak kebahagiaan, cinta, dan momen-momen spesial yang akan kita kenang selamanya. Dengan cinta dan penuh harapan, kita memasuki petualangan baru bersama.</p>
-  <a href="birthday.html" class="next-btn">Buka Kejutan Selanjutnya <span aria-hidden="true">→</span></a>
+<div class="top-controls">
+  <span class="tap-hint" aria-hidden="true">Tap the water for ripples</span>
+  <button id="toggle-letter" class="toggle-letter-btn" type="button" aria-expanded="true">
+    View Lotus
+  </button>
+</div>
+
+<section id="lotus-letter" class="lotus-letter" aria-labelledby="letter-title">
+  <span class="letter-date">Since January 21, 2026</span>
+  <h1 id="letter-title">Happy Birthday, Keisya</h1>
+  <p>
+    I made this lotus for you. Thank you for coming into my life—you really make me smile and laugh. Thank you for your understanding, for being my biggest supporter, and for always caring about me. I truly appreciate you so much. I love you a lot.
+  </p>
+  <div class="letter-actions">
+    <a href="birthday.html" class="next-btn">Continue to the Ocean <span aria-hidden="true">→</span></a>
+  </div>
 </section>
 
 <script>
 const canvas = document.getElementById('c');
 const ctx = canvas.getContext('2d');
-let W, H, CX, BASE;
+const letterEl = document.getElementById('lotus-letter');
+const toggleBtn = document.getElementById('toggle-letter');
 
-function resize() {
-  W = canvas.width = window.innerWidth;
-  H = canvas.height = window.innerHeight;
-  CX = W / 2;
-  BASE = H < 740 ? H * 0.56 : H * 0.62;
-}
-resize();
-window.addEventListener('resize', resize);
+let W = 0;
+let H = 0;
+let CX = 0;
+let BASE = 0;
+let SC = 1;
+let isLetterVisible = false;
+let isLetterHiddenByUser = false;
 
-/* ── helpers ─────────────────────────────── */
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const easeOut = x => 1 - Math.pow(1 - x, 3);
 const easeInOut = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const seg = (p, s, e) => easeOut(clamp((p - s) / (e - s), 0, 1));
 
+function computeLayout() {
+  const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+  const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  W = Math.round(vw);
+  H = Math.round(vh);
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  canvas.style.width = `${W}px`;
+  canvas.style.height = `${H}px`;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  CX = W / 2;
+
+  // Reserve clean vertical space for the letter card so blooms never overlap it on mobile
+  const rect = letterEl.getBoundingClientRect();
+  const cardHeight = isLetterHiddenByUser ? 0 : Math.min(rect.height || 230, H * 0.52);
+  const bottomReserve = isLetterHiddenByUser
+    ? Math.max(68, H * 0.14)
+    : cardHeight + (W <= 600 ? 30 : 44);
+  const topReserve = W <= 600 ? 58 : 44;
+  const availableH = Math.max(190, H - bottomReserve - topReserve);
+
+  // Horizontal span of 5 stems + open outer buds is ~440px at sc=1
+  const scX = (W - (W <= 420 ? 24 : 56)) / 440;
+  // Vertical span from pond BASE up to center bloom apex is ~350px at sc=1
+  const scY = (availableH - 18) / 365;
+  SC = clamp(Math.min(scX, scY), 0.4, 1.15);
+
+  const bloomHeight = 340 * SC;
+  const extraSpace = Math.max(0, availableH - bloomHeight);
+  BASE = topReserve + bloomHeight + extraSpace * 0.58;
+}
+
+computeLayout();
+window.addEventListener('resize', computeLayout);
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', computeLayout);
+}
+
+/* ── interactive tap ripples ─────────────── */
+const TAP_RIPPLES = [];
+
+canvas.addEventListener('pointerdown', (e) => {
+  const x = e.clientX;
+  const y = Math.max(e.clientY, BASE - 36 * SC);
+  TAP_RIPPLES.push({ x, y, born: performance.now() });
+  if (TAP_RIPPLES.length > 14) TAP_RIPPLES.shift();
+});
+
+/* ── letter reveal & toggle ──────────────── */
+const revealTimer = setTimeout(() => {
+  isLetterVisible = true;
+  if (!isLetterHiddenByUser) {
+    letterEl.classList.add('is-visible');
+  }
+  computeLayout();
+}, 3800);
+
+toggleBtn.addEventListener('click', () => {
+  clearTimeout(revealTimer);
+  isLetterVisible = true;
+  isLetterHiddenByUser = !isLetterHiddenByUser;
+  letterEl.classList.toggle('is-visible', !isLetterHiddenByUser);
+  letterEl.classList.toggle('is-hidden', isLetterHiddenByUser);
+  toggleBtn.textContent = isLetterHiddenByUser ? 'Read Note' : 'View Lotus';
+  toggleBtn.setAttribute('aria-expanded', String(!isLetterHiddenByUser));
+  computeLayout();
+});
+
 /* ── stars ───────────────────────────────── */
-const STARS = Array.from({ length: 210 }, () => ({
+const STARS = Array.from({ length: 180 }, () => ({
   x: Math.random(),
-  y: Math.random() * 0.68,
-  r: Math.random() * 1.15 + 0.15,
+  y: Math.random() * 0.64,
+  r: Math.random() * 1.15 + 0.2,
   phase: Math.random() * Math.PI * 2,
-  speed: 0.02 + Math.random() * 0.035,
-  gold: Math.random() < 0.22
+  speed: 0.018 + Math.random() * 0.032,
+  gold: Math.random() < 0.24
 }));
 
 function drawBg() {
-  const sky = ctx.createRadialGradient(CX, H * 0.34, 10, CX, H * 0.36, H * 0.85);
+  const sky = ctx.createRadialGradient(CX, BASE * 0.52, 10, CX, BASE * 0.55, Math.max(W, H) * 0.82);
   sky.addColorStop(0, '#2c1931');
   sky.addColorStop(0.38, '#161224');
   sky.addColorStop(0.72, '#090d16');
@@ -150,48 +400,45 @@ function drawStars() {
     s.phase += s.speed;
     const a = 0.14 + 0.5 * Math.abs(Math.sin(s.phase));
     ctx.beginPath();
-    ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+    ctx.arc(s.x * W, s.y * BASE, s.r, 0, Math.PI * 2);
     ctx.fillStyle = s.gold ? `rgba(255, 224, 186, ${a})` : `rgba(255, 238, 248, ${a})`;
     ctx.fill();
   }
 }
 
 /* ── pond water & ripples ────────────────── */
-function drawPond(t, sc, stems, p) {
-  const waterTop = BASE - 44 * sc;
+function drawPond(t, sc, stems, p, nowPerf) {
+  const waterTop = BASE - 40 * sc;
   const waterGrad = ctx.createLinearGradient(0, waterTop, 0, H);
   waterGrad.addColorStop(0, 'rgba(13, 30, 38, 0.0)');
-  waterGrad.addColorStop(0.14, 'rgba(14, 34, 42, 0.85)');
+  waterGrad.addColorStop(0.12, 'rgba(14, 34, 42, 0.86)');
   waterGrad.addColorStop(0.45, 'rgba(9, 25, 34, 0.96)');
   waterGrad.addColorStop(1, 'rgba(3, 10, 16, 1)');
   ctx.fillStyle = waterGrad;
   ctx.fillRect(0, waterTop, W, H - waterTop);
 
-  // Soft moonlit glow on the water around the lotus cluster
-  const moonPool = ctx.createRadialGradient(CX, BASE + 10 * sc, 8, CX, BASE + 15 * sc, 290 * sc);
-  moonPool.addColorStop(0, 'rgba(244, 143, 177, 0.16)');
+  const moonPool = ctx.createRadialGradient(CX, BASE + 10 * sc, 8, CX, BASE + 15 * sc, 280 * sc);
+  moonPool.addColorStop(0, 'rgba(244, 143, 177, 0.17)');
   moonPool.addColorStop(0.45, 'rgba(77, 182, 172, 0.09)');
   moonPool.addColorStop(1, 'rgba(0, 0, 0, 0)');
   ctx.fillStyle = moonPool;
   ctx.fillRect(0, waterTop, W, H - waterTop);
 
-  // Subtle horizontal water shimmer lines
   ctx.save();
   for (let i = 0; i < 14; i++) {
-    const wy = BASE - 14 * sc + i * 15 * sc;
+    const wy = BASE - 12 * sc + i * 15 * sc;
     if (wy > H) break;
-    const wave = Math.sin(t * 0.0012 + i * 1.1) * 18 * sc;
-    const wlen = (90 + (i % 4) * 55) * sc;
+    const wave = Math.sin(t * 0.0012 + i * 1.1) * 16 * sc;
+    const wlen = (85 + (i % 4) * 50) * sc;
     ctx.beginPath();
     ctx.moveTo(CX - wlen + wave, wy);
     ctx.lineTo(CX + wlen + wave, wy);
-    ctx.strokeStyle = `rgba(190, 235, 230, ${0.055 - i * 0.003})`;
-    ctx.lineWidth = 1.2 * sc;
+    ctx.strokeStyle = `rgba(190, 235, 230, ${Math.max(0.01, 0.055 - i * 0.003)})`;
+    ctx.lineWidth = 1.15 * sc;
     ctx.stroke();
   }
   ctx.restore();
 
-  // Concentric ripples around each stem base
   const rippleProg = seg(p, 0.02, 0.25);
   if (rippleProg > 0) {
     stems.forEach((st, idx) => {
@@ -209,6 +456,22 @@ function drawPond(t, sc, stems, p) {
       }
     });
   }
+
+  for (let i = TAP_RIPPLES.length - 1; i >= 0; i--) {
+    const rp = TAP_RIPPLES[i];
+    const age = (nowPerf - rp.born) / 1400;
+    if (age >= 1) {
+      TAP_RIPPLES.splice(i, 1);
+      continue;
+    }
+    const rad = (12 + easeOut(age) * 86) * sc;
+    const alpha = (1 - age) * 0.45;
+    ctx.beginPath();
+    ctx.ellipse(rp.x, rp.y, rad, rad * 0.3, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(255, 212, 232, ${alpha})`;
+    ctx.lineWidth = 1.35 * sc;
+    ctx.stroke();
+  }
 }
 
 /* ── floating lily pads ──────────────────── */
@@ -221,13 +484,11 @@ function drawLilyPad(x, y, rx, cleftAngle, rot, prog) {
   ctx.save();
   ctx.translate(x, y);
 
-  // Water shadow beneath lily pad
   ctx.beginPath();
   ctx.ellipse(0, rY * 0.26, rX * 1.03, rY * 1.02, 0, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(2, 10, 14, 0.45)';
   ctx.fill();
 
-  // Pad body with classic V-shaped notch
   ctx.save();
   ctx.rotate(rot);
   ctx.beginPath();
@@ -244,12 +505,11 @@ function drawLilyPad(x, y, rx, cleftAngle, rot, prog) {
   ctx.fill();
 
   ctx.strokeStyle = 'rgba(154, 219, 178, 0.28)';
-  ctx.lineWidth = Math.max(1, rX * 0.025);
+  ctx.lineWidth = Math.max(0.9, rX * 0.025);
   ctx.stroke();
 
-  // Radial leaf veins
   ctx.strokeStyle = 'rgba(180, 235, 198, 0.14)';
-  ctx.lineWidth = Math.max(0.8, rX * 0.015);
+  ctx.lineWidth = Math.max(0.7, rX * 0.015);
   for (let i = 0; i < 9; i++) {
     const a = cleftAngle + gap + 0.28 + (i / 8) * (Math.PI * 2 - gap * 2 - 0.56);
     ctx.beginPath();
@@ -271,7 +531,6 @@ function drawRaisedLotusLeaf(x, y, size, prog, tilt) {
   ctx.translate(x, y);
   ctx.rotate(tilt);
 
-  // Cupped umbrella-like lotus leaf silhouette
   ctx.beginPath();
   ctx.moveTo(-w, 0);
   ctx.bezierCurveTo(-w * 0.75, -h * 1.15, w * 0.75, -h * 1.15, w, 0);
@@ -285,12 +544,11 @@ function drawRaisedLotusLeaf(x, y, size, prog, tilt) {
   ctx.fill();
 
   ctx.strokeStyle = 'rgba(170, 230, 195, 0.22)';
-  ctx.lineWidth = Math.max(1, w * 0.025);
+  ctx.lineWidth = Math.max(0.9, w * 0.025);
   ctx.stroke();
 
-  // Gentle radiating ribs
   ctx.strokeStyle = 'rgba(200, 245, 215, 0.14)';
-  ctx.lineWidth = Math.max(0.8, w * 0.015);
+  ctx.lineWidth = Math.max(0.7, w * 0.015);
   for (let i = -3; i <= 3; i++) {
     ctx.beginPath();
     ctx.moveTo(0, h * 0.1);
@@ -301,7 +559,7 @@ function drawRaisedLotusLeaf(x, y, size, prog, tilt) {
 }
 
 /* ── sparkles / fireflies ────────────────── */
-const SPARKS = Array.from({ length: 34 }, () => {
+const SPARKS = Array.from({ length: 30 }, () => {
   const s = {};
   resetSp(s);
   s.life = Math.random() * s.max;
@@ -309,26 +567,28 @@ const SPARKS = Array.from({ length: 34 }, () => {
 });
 
 function resetSp(s) {
-  s.x = CX + (Math.random() - 0.5) * 320;
-  s.y = BASE - 40 - Math.random() * 340;
-  s.vy = -0.24 - Math.random() * 0.48;
+  s.ox = (Math.random() - 0.5) * 340;
+  s.oy = -36 - Math.random() * 310;
+  s.vy = -0.22 - Math.random() * 0.42;
   s.life = 0;
   s.max = 0.6 + Math.random() * 0.55;
-  s.sz = 1.4 + Math.random() * 2.4;
+  s.sz = 1.3 + Math.random() * 2.1;
   s.hue = Math.random() < 0.65 ? 328 + Math.random() * 28 : 38 + Math.random() * 14;
 }
 
-function drawSparkles(show) {
+function drawSparkles(show, sc) {
   if (!show) return;
   for (const s of SPARKS) {
     s.life += 0.0085;
     if (s.life > s.max) resetSp(s);
     const a = Math.sin((s.life / s.max) * Math.PI) * show;
+    const x = CX + s.ox * sc + Math.sin(s.life * 4) * 6 * sc;
+    const y = BASE + s.oy * sc + s.vy * s.life * 52 * sc;
     ctx.beginPath();
-    ctx.arc(s.x + Math.sin(s.life * 4) * 6, s.y + s.vy * s.life * 55, s.sz, 0, Math.PI * 2);
+    ctx.arc(x, y, s.sz * Math.max(0.7, sc), 0, Math.PI * 2);
     ctx.fillStyle = `hsla(${s.hue}, 100%, 82%, ${a})`;
     ctx.shadowColor = `hsla(${s.hue}, 100%, 90%, ${a})`;
-    ctx.shadowBlur = 12;
+    ctx.shadowBlur = 10;
     ctx.fill();
     ctx.shadowBlur = 0;
   }
@@ -385,12 +645,10 @@ function drawLotusPetal(len, wid, angle, cBase, cMid, cTip, edgeAlpha) {
   ctx.fillStyle = grad;
   ctx.fill();
 
-  // Luminous delicate petal rim
   ctx.strokeStyle = `rgba(255, 240, 248, ${edgeAlpha})`;
   ctx.lineWidth = Math.max(0.7, wid * 0.045);
   ctx.stroke();
 
-  // Subtle central rib line
   ctx.beginPath();
   ctx.moveTo(0, -len * 0.08);
   ctx.lineTo(0, -len * 0.9);
@@ -408,7 +666,6 @@ function drawLotusCenter(s, open) {
   ctx.save();
   ctx.scale(vis, vis);
 
-  // Halo of golden stamens
   const stamenCount = 17;
   for (let i = 0; i < stamenCount; i++) {
     const a = -0.88 + (i / (stamenCount - 1)) * 1.76;
@@ -424,7 +681,7 @@ function drawLotusCenter(s, open) {
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.arc(tx, ty, Math.max(1.4, s * 0.04), 0, Math.PI * 2);
+    ctx.arc(tx, ty, Math.max(1.3, s * 0.04), 0, Math.PI * 2);
     ctx.fillStyle = '#fff59d';
     ctx.shadowColor = 'rgba(255, 213, 79, 0.95)';
     ctx.shadowBlur = 7;
@@ -432,7 +689,6 @@ function drawLotusCenter(s, open) {
     ctx.shadowBlur = 0;
   }
 
-  // Flat-topped golden lotus receptacle (seed pod)
   const podGrad = ctx.createLinearGradient(0, -s * 0.38, 0, -s * 0.05);
   podGrad.addColorStop(0, '#ffe082');
   podGrad.addColorStop(0.55, '#ffb300');
@@ -451,11 +707,10 @@ function drawLotusCenter(s, open) {
   ctx.fillStyle = '#ffd54f';
   ctx.fill();
 
-  // Tiny seed dimples on receptacle top
   ctx.fillStyle = 'rgba(121, 85, 18, 0.78)';
   [-0.09, 0, 0.09].forEach((dx, idx) => {
     ctx.beginPath();
-    ctx.arc(s * dx, -s * (0.34 + (idx === 1 ? 0.012 : -0.004)), Math.max(1.1, s * 0.02), 0, Math.PI * 2);
+    ctx.arc(s * dx, -s * (0.34 + (idx === 1 ? 0.012 : -0.004)), Math.max(1.0, s * 0.02), 0, Math.PI * 2);
     ctx.fill();
   });
 
@@ -474,11 +729,9 @@ function drawLotusFlower(x, y, size, prog, t, wob, stemAngle, isBud) {
   ctx.translate(x, y);
   ctx.rotate(rot);
 
-  // Soft outer lotus glow
   ctx.shadowColor = 'rgba(255, 118, 178, 0.48)';
-  ctx.shadowBlur = 18 * prog;
+  ctx.shadowBlur = 16 * prog;
 
-  // Small green calyx base where stem meets the flower
   ctx.beginPath();
   ctx.moveTo(-s * 0.14, 0);
   ctx.quadraticCurveTo(0, s * 0.06, s * 0.14, 0);
@@ -486,7 +739,6 @@ function drawLotusFlower(x, y, size, prog, t, wob, stemAngle, isBud) {
   ctx.fillStyle = '#3d7455';
   ctx.fill();
 
-  // 1. OUTER SPREADING PETALS (deep rose-pink)
   const outerAngles = [-1.18, -0.72, 0, 0.72, 1.18];
   outerAngles.forEach((ang, idx) => {
     const spread = ang * (0.14 + open * 0.86);
@@ -497,19 +749,16 @@ function drawLotusFlower(x, y, size, prog, t, wob, stemAngle, isBud) {
   ctx.shadowBlur = 6;
   ctx.shadowColor = 'rgba(18, 4, 14, 0.28)';
 
-  // 2. MIDDLE CUPPED PETALS (luminous rose pink)
   const midAngles = [-0.82, -0.38, 0.38, 0.82];
   midAngles.forEach((ang) => {
     const spread = ang * (0.12 + open * 0.88);
     drawLotusPetal(s * 0.96, s * 0.26, spread, '#fff8eb', '#f48fb1', '#d81b60', 0.42);
   });
 
-  // 3. GOLDEN RECEPTACLE & STAMENS (visible as bloom opens)
   if (!isBud) {
     drawLotusCenter(s, open);
   }
 
-  // 4. INNER UPRIGHT CRADLING PETALS (part slightly so golden core shines through)
   const innerAngles = isBud ? [-0.14, 0, 0.14] : [-0.46, 0, 0.46];
   innerAngles.forEach((ang, idx) => {
     const spread = ang * (0.1 + open * 0.85);
@@ -524,26 +773,26 @@ function drawLotusFlower(x, y, size, prog, t, wob, stemAngle, isBud) {
    LOTUS POND SCENE
    ════════════════════════════════════════════ */
 const START = Date.now();
-const DURATION = 5200;
+const DURATION = 4200;
 
 function buildStems(sc) {
   return [
-    { bxo: -135 * sc, byo: 6 * sc,  cp1x: -145 * sc, cp1y: -55 * sc,  cp2x: -165 * sc, cp2y: -120 * sc, tx: -185 * sc, ty: -175 * sc, fs: 24 * sc, ps: [0.08, 0.48], wob: 1.5, isBud: true },
-    { bxo: -66 * sc,  byo: 2 * sc,  cp1x: -76 * sc,  cp1y: -70 * sc,  cp2x: -98 * sc,  cp2y: -145 * sc, tx: -106 * sc, ty: -210 * sc, fs: 34 * sc, ps: [0.04, 0.43], wob: 0.7, isBud: false },
-    { bxo: 0,         byo: 0,       cp1x: -6 * sc,   cp1y: -95 * sc,  cp2x: 8 * sc,    cp2y: -185 * sc, tx: 0,         ty: -275 * sc, fs: 45 * sc, ps: [0.00, 0.39], wob: 0.0, isBud: false },
-    { bxo: 66 * sc,   byo: 3 * sc,  cp1x: 76 * sc,   cp1y: -68 * sc,  cp2x: 96 * sc,   cp2y: -138 * sc, tx: 105 * sc,  ty: -200 * sc, fs: 33 * sc, ps: [0.05, 0.44], wob: -0.7, isBud: false },
-    { bxo: 136 * sc,  byo: 7 * sc,  cp1x: 146 * sc,  cp1y: -52 * sc,  cp2x: 168 * sc,  cp2y: -115 * sc, tx: 184 * sc,  ty: -165 * sc, fs: 23 * sc, ps: [0.09, 0.49], wob: -1.4, isBud: true }
+    { bxo: -125 * sc, byo: 6 * sc,  cp1x: -135 * sc, cp1y: -55 * sc,  cp2x: -154 * sc, cp2y: -116 * sc, tx: -172 * sc, ty: -168 * sc, fs: 23 * sc, ps: [0.08, 0.48], wob: 1.5, isBud: true },
+    { bxo: -62 * sc,  byo: 2 * sc,  cp1x: -72 * sc,  cp1y: -68 * sc,  cp2x: -92 * sc,  cp2y: -140 * sc, tx: -100 * sc, ty: -204 * sc, fs: 33 * sc, ps: [0.04, 0.43], wob: 0.7, isBud: false },
+    { bxo: 0,         byo: 0,       cp1x: -6 * sc,   cp1y: -92 * sc,  cp2x: 8 * sc,    cp2y: -180 * sc, tx: 0,         ty: -268 * sc, fs: 44 * sc, ps: [0.00, 0.39], wob: 0.0, isBud: false },
+    { bxo: 62 * sc,   byo: 3 * sc,  cp1x: 72 * sc,   cp1y: -66 * sc,  cp2x: 90 * sc,   cp2y: -134 * sc, tx: 99 * sc,   ty: -195 * sc, fs: 32 * sc, ps: [0.05, 0.44], wob: -0.7, isBud: false },
+    { bxo: 126 * sc,  byo: 7 * sc,  cp1x: 136 * sc,  cp1y: -50 * sc,  cp2x: 156 * sc,  cp2y: -110 * sc, tx: 170 * sc,  ty: -158 * sc, fs: 22 * sc, ps: [0.09, 0.49], wob: -1.4, isBud: true }
   ];
 }
 
 function buildRaisedLeaves(sc) {
   return [
-    { bxo: -96 * sc, byo: 10 * sc, cp1x: -122 * sc, cp1y: -42 * sc, cp2x: -152 * sc, cp2y: -85 * sc, tx: -162 * sc, ty: -116 * sc, sz: 44 * sc, tilt: -0.14, ps: [0.03, 0.40] },
-    { bxo: 94 * sc,  byo: 11 * sc, cp1x: 120 * sc,  cp1y: -40 * sc, cp2x: 146 * sc,  cp2y: -80 * sc, tx: 156 * sc,  ty: -108 * sc, sz: 40 * sc, tilt: 0.16,  ps: [0.06, 0.42] }
+    { bxo: -90 * sc, byo: 10 * sc, cp1x: -116 * sc, cp1y: -40 * sc, cp2x: -144 * sc, cp2y: -82 * sc, tx: -154 * sc, ty: -112 * sc, sz: 42 * sc, tilt: -0.14, ps: [0.03, 0.40] },
+    { bxo: 88 * sc,  byo: 11 * sc, cp1x: 114 * sc,  cp1y: -38 * sc, cp2x: 138 * sc,  cp2y: -76 * sc, tx: 148 * sc,  ty: -104 * sc, sz: 38 * sc, tilt: 0.16,  ps: [0.06, 0.42] }
   ];
 }
 
-function draw() {
+function draw(nowPerf) {
   const elapsed = Date.now() - START;
   const p = Math.min(elapsed / DURATION, 1);
   const t = elapsed;
@@ -552,9 +801,7 @@ function draw() {
   drawBg();
   drawStars();
 
-  let sc = Math.min(W, H) / 680;
-  if (W < 600) sc = Math.min(W / 380, H / 720);
-
+  const sc = SC;
   const bx = CX;
   const by = BASE;
   const SD = '#295742';
@@ -562,23 +809,21 @@ function draw() {
   const stems = buildStems(sc);
   const raisedLeaves = buildRaisedLeaves(sc);
 
-  drawPond(t, sc, stems, p);
+  drawPond(t, sc, stems, p, nowPerf || performance.now());
 
-  // Floating lily pads on the pond surface
   const pads = [
-    { x: bx - 255 * sc, y: by + 8 * sc,  rx: 66 * sc, cleft: 0.4,  rot: -0.12, ps: [0.00, 0.24] },
-    { x: bx + 258 * sc, y: by + 10 * sc, rx: 62 * sc, cleft: 2.6,  rot: 0.1,   ps: [0.02, 0.26] },
-    { x: bx - 145 * sc, y: by - 12 * sc, rx: 46 * sc, cleft: -0.9, rot: 0.05,  ps: [0.04, 0.28] },
-    { x: bx + 150 * sc, y: by - 10 * sc, rx: 44 * sc, cleft: 1.9,  rot: -0.06, ps: [0.05, 0.29] },
-    { x: bx - 340 * sc, y: by + 42 * sc, rx: 54 * sc, cleft: 0.8,  rot: 0.08,  ps: [0.06, 0.30] },
-    { x: bx + 345 * sc, y: by + 46 * sc, rx: 50 * sc, cleft: 2.1,  rot: -0.08, ps: [0.07, 0.31] }
+    { x: bx - 220 * sc, y: by + 8 * sc,  rx: 60 * sc, cleft: 0.4,  rot: -0.12, ps: [0.00, 0.24] },
+    { x: bx + 224 * sc, y: by + 10 * sc, rx: 58 * sc, cleft: 2.6,  rot: 0.1,   ps: [0.02, 0.26] },
+    { x: bx - 135 * sc, y: by - 10 * sc, rx: 44 * sc, cleft: -0.9, rot: 0.05,  ps: [0.04, 0.28] },
+    { x: bx + 138 * sc, y: by - 9 * sc,  rx: 42 * sc, cleft: 1.9,  rot: -0.06, ps: [0.05, 0.29] },
+    { x: bx - 295 * sc, y: by + 38 * sc, rx: 50 * sc, cleft: 0.8,  rot: 0.08,  ps: [0.06, 0.30] },
+    { x: bx + 300 * sc, y: by + 40 * sc, rx: 48 * sc, cleft: 2.1,  rot: -0.08, ps: [0.07, 0.31] }
   ];
   pads.forEach(pad => {
     const pp = seg(p, pad.ps[0], pad.ps[1]);
     drawLilyPad(pad.x, pad.y, pad.rx, pad.cleft, pad.rot, pp);
   });
 
-  // Raised cupped lotus leaves in the background
   raisedLeaves.forEach((lf) => {
     const sx0 = bx + lf.bxo, sy0 = by + lf.byo;
     const sx1 = bx + lf.tx,  sy1 = by + lf.ty;
@@ -594,7 +839,6 @@ function draw() {
     drawRaisedLotusLeaf(lx, ly, lf.sz, lp, lf.tilt);
   });
 
-  // Lotus stems and blooming heads
   stems.forEach((st) => {
     const sx0 = bx + st.bxo, sy0 = by + st.byo;
     const sx1 = bx + st.tx,  sy1 = by + st.ty;
@@ -613,11 +857,11 @@ function draw() {
     drawLotusFlower(fx, fy, st.fs, fp, t, st.wob, angle, st.isBud);
   });
 
-  drawSparkles(seg(p, 0.34, 0.56));
+  drawSparkles(seg(p, 0.34, 0.56), sc);
   requestAnimationFrame(draw);
 }
 
-draw();
+requestAnimationFrame(draw);
 </script>
 </body>
 </html>
