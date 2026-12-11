@@ -11,7 +11,7 @@
 <style>
   :root {
     --lotus-bg: #05070f;
-    --card-bg: rgba(16, 10, 24, 0.78);
+    --card-bg: rgba(16, 10, 24, 0.84);
     --card-border: rgba(255, 192, 220, 0.3);
     --pink-soft: #ffd0e5;
     --pink-warm: #f8a4cb;
@@ -65,10 +65,9 @@
     border-radius: 999px;
     font-size: 0.76rem;
     letter-spacing: 0.02em;
-    color: rgba(255, 234, 244, 0.8);
-    background: rgba(12, 10, 22, 0.45);
+    color: rgba(255, 234, 244, 0.82);
+    background: rgba(12, 10, 22, 0.72);
     border: 1px solid rgba(255, 200, 224, 0.18);
-    backdrop-filter: blur(8px);
     opacity: 0;
     animation: fadeHint 1s ease 1.4s forwards;
   }
@@ -79,13 +78,12 @@
     padding: 0 15px;
     border-radius: 999px;
     border: 1px solid rgba(255, 200, 224, 0.3);
-    background: rgba(18, 11, 26, 0.65);
+    background: rgba(18, 11, 26, 0.82);
     color: var(--pink-soft);
     font-family: inherit;
     font-size: 0.8rem;
     font-weight: 600;
     cursor: pointer;
-    backdrop-filter: blur(8px);
     transition: background 0.2s ease, transform 0.2s ease, opacity 0.25s ease;
     opacity: 0;
     animation: fadeHint 0.8s ease 3.8s forwards;
@@ -93,7 +91,7 @@
 
   .toggle-letter-btn:hover,
   .toggle-letter-btn:focus-visible {
-    background: rgba(34, 20, 48, 0.85);
+    background: rgba(34, 20, 48, 0.92);
     outline: 2px solid var(--pink-warm);
     outline-offset: 2px;
   }
@@ -107,29 +105,43 @@
     max-height: min(52dvh, 360px);
     overflow-y: auto;
     padding: 20px 24px 22px;
-    transform: translate(-50%, 16px);
+    transform: translate3d(-50%, 16px, 0);
     color: var(--text-main);
     text-align: center;
     background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 22px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48), 0 0 28px rgba(244, 114, 182, 0.14);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48), 0 0 22px rgba(244, 114, 182, 0.12);
     opacity: 0;
     pointer-events: none;
+    will-change: transform, opacity;
     transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Enable backdrop blur only on desktop GPUs to avoid mobile canvas compositor stalls */
+  @media (min-width: 769px) {
+    .lotus-letter {
+      background: rgba(16, 10, 24, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .tap-hint,
+    .toggle-letter-btn {
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
   }
 
   .lotus-letter.is-visible {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translate3d(-50%, 0, 0);
     pointer-events: auto;
   }
 
   .lotus-letter.is-hidden {
     opacity: 0;
-    transform: translate(-50%, 24px);
+    transform: translate3d(-50%, 24px, 0);
     pointer-events: none;
   }
 
@@ -220,6 +232,7 @@
       padding: 16px 16px 18px;
       border-radius: 18px;
       bottom: max(12px, calc(env(safe-area-inset-bottom) + 8px));
+      background: rgba(16, 10, 26, 0.9);
     }
 
     .lotus-letter p {
@@ -287,27 +300,113 @@
 
 <script>
 const canvas = document.getElementById('c');
-const ctx = canvas.getContext('2d');
+const ctx = canvas.getContext('2d', { alpha: false });
 const letterEl = document.getElementById('lotus-letter');
 const toggleBtn = document.getElementById('toggle-letter');
+
+// Offscreen static backdrop (sky + pond base + moon pool) so gradients aren't rebuilt every frame
+const bgCanvas = document.createElement('canvas');
+const bgCtx = bgCanvas.getContext('2d', { alpha: false });
+
+// Pre-rendered glow sprites to replace expensive per-frame ctx.shadowBlur on mobile
+function createGlowSprite(r, g, b) {
+  const size = 48;
+  const off = document.createElement('canvas');
+  off.width = size;
+  off.height = size;
+  const octx = off.getContext('2d');
+  const half = size / 2;
+  const grad = octx.createRadialGradient(half, half, 0, half, half, half);
+  grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.95)`);
+  grad.addColorStop(0.28, `rgba(${r}, ${g}, ${b}, 0.45)`);
+  grad.addColorStop(0.65, `rgba(${r}, ${g}, ${b}, 0.1)`);
+  grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+  octx.fillStyle = grad;
+  octx.fillRect(0, 0, size, size);
+  return off;
+}
+
+const pinkGlowSprite = createGlowSprite(255, 130, 188);
+const goldGlowSprite = createGlowSprite(255, 222, 118);
 
 let W = 0;
 let H = 0;
 let CX = 0;
 let BASE = 0;
 let SC = 1;
-let isLetterVisible = false;
+let IS_MOBILE = false;
 let isLetterHiddenByUser = false;
+
+// Cached geometry built only on resize/layout change
+let cachedStems = [];
+let cachedRaisedLeaves = [];
+let cachedPads = [];
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const easeOut = x => 1 - Math.pow(1 - x, 3);
 const easeInOut = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const seg = (p, s, e) => easeOut(clamp((p - s) / (e - s), 0, 1));
 
+function buildStaticBackdrop() {
+  bgCanvas.width = W;
+  bgCanvas.height = H;
+
+  const sky = bgCtx.createRadialGradient(CX, BASE * 0.52, 10, CX, BASE * 0.55, Math.max(W, H) * 0.82);
+  sky.addColorStop(0, '#2c1931');
+  sky.addColorStop(0.38, '#161224');
+  sky.addColorStop(0.72, '#090d16');
+  sky.addColorStop(1, '#03060b');
+  bgCtx.fillStyle = sky;
+  bgCtx.fillRect(0, 0, W, H);
+
+  const waterTop = BASE - 40 * SC;
+  const waterGrad = bgCtx.createLinearGradient(0, waterTop, 0, H);
+  waterGrad.addColorStop(0, 'rgba(13, 30, 38, 0.0)');
+  waterGrad.addColorStop(0.12, 'rgba(14, 34, 42, 0.86)');
+  waterGrad.addColorStop(0.45, 'rgba(9, 25, 34, 0.96)');
+  waterGrad.addColorStop(1, 'rgba(3, 10, 16, 1)');
+  bgCtx.fillStyle = waterGrad;
+  bgCtx.fillRect(0, waterTop, W, H - waterTop);
+
+  const moonPool = bgCtx.createRadialGradient(CX, BASE + 10 * SC, 8, CX, BASE + 15 * SC, 280 * SC);
+  moonPool.addColorStop(0, 'rgba(244, 143, 177, 0.17)');
+  moonPool.addColorStop(0.45, 'rgba(77, 182, 172, 0.09)');
+  moonPool.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  bgCtx.fillStyle = moonPool;
+  bgCtx.fillRect(0, waterTop, W, H - waterTop);
+}
+
+function buildSceneGeometry(sc) {
+  cachedStems = [
+    { bxo: -125 * sc, byo: 6 * sc,  cp1x: -135 * sc, cp1y: -55 * sc,  cp2x: -154 * sc, cp2y: -116 * sc, tx: -172 * sc, ty: -168 * sc, fs: 23 * sc, ps: [0.08, 0.48], wob: 1.5, isBud: true },
+    { bxo: -62 * sc,  byo: 2 * sc,  cp1x: -72 * sc,  cp1y: -68 * sc,  cp2x: -92 * sc,  cp2y: -140 * sc, tx: -100 * sc, ty: -204 * sc, fs: 33 * sc, ps: [0.04, 0.43], wob: 0.7, isBud: false },
+    { bxo: 0,         byo: 0,       cp1x: -6 * sc,   cp1y: -92 * sc,  cp2x: 8 * sc,    cp2y: -180 * sc, tx: 0,         ty: -268 * sc, fs: 44 * sc, ps: [0.00, 0.39], wob: 0.0, isBud: false },
+    { bxo: 62 * sc,   byo: 3 * sc,  cp1x: 72 * sc,   cp1y: -66 * sc,  cp2x: 90 * sc,   cp2y: -134 * sc, tx: 99 * sc,   ty: -195 * sc, fs: 32 * sc, ps: [0.05, 0.44], wob: -0.7, isBud: false },
+    { bxo: 126 * sc,  byo: 7 * sc,  cp1x: 136 * sc,  cp1y: -50 * sc,  cp2x: 156 * sc,  cp2y: -110 * sc, tx: 170 * sc,  ty: -158 * sc, fs: 22 * sc, ps: [0.09, 0.49], wob: -1.4, isBud: true }
+  ];
+
+  cachedRaisedLeaves = [
+    { bxo: -90 * sc, byo: 10 * sc, cp1x: -116 * sc, cp1y: -40 * sc, cp2x: -144 * sc, cp2y: -82 * sc, tx: -154 * sc, ty: -112 * sc, sz: 42 * sc, tilt: -0.14, ps: [0.03, 0.40] },
+    { bxo: 88 * sc,  byo: 11 * sc, cp1x: 114 * sc,  cp1y: -38 * sc, cp2x: 138 * sc,  cp2y: -76 * sc, tx: 148 * sc,  ty: -104 * sc, sz: 38 * sc, tilt: 0.16,  ps: [0.06, 0.42] }
+  ];
+
+  cachedPads = [
+    { x: CX - 220 * sc, y: BASE + 8 * sc,  rx: 60 * sc, cleft: 0.4,  rot: -0.12, ps: [0.00, 0.24] },
+    { x: CX + 224 * sc, y: BASE + 10 * sc, rx: 58 * sc, cleft: 2.6,  rot: 0.1,   ps: [0.02, 0.26] },
+    { x: CX - 135 * sc, y: BASE - 10 * sc, rx: 44 * sc, cleft: -0.9, rot: 0.05,  ps: [0.04, 0.28] },
+    { x: CX + 138 * sc, y: BASE - 9 * sc,  rx: 42 * sc, cleft: 1.9,  rot: -0.06, ps: [0.05, 0.29] },
+    { x: CX - 295 * sc, y: BASE + 38 * sc, rx: 50 * sc, cleft: 0.8,  rot: 0.08,  ps: [0.06, 0.30] },
+    { x: CX + 300 * sc, y: BASE + 40 * sc, rx: 48 * sc, cleft: 2.1,  rot: -0.08, ps: [0.07, 0.31] }
+  ];
+}
+
 function computeLayout() {
   const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
   const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  IS_MOBILE = vw <= 768;
+
+  // Cap DPR at 1.5 on mobile to cut pixel fill cost by ~44% while staying sharp
+  const dpr = Math.min(window.devicePixelRatio || 1, IS_MOBILE ? 1.5 : 2);
 
   W = Math.round(vw);
   H = Math.round(vh);
@@ -319,7 +418,6 @@ function computeLayout() {
 
   CX = W / 2;
 
-  // Reserve clean vertical space for the letter card so blooms never overlap it on mobile
   const rect = letterEl.getBoundingClientRect();
   const cardHeight = isLetterHiddenByUser ? 0 : Math.min(rect.height || 230, H * 0.52);
   const bottomReserve = isLetterHiddenByUser
@@ -328,21 +426,28 @@ function computeLayout() {
   const topReserve = W <= 600 ? 58 : 44;
   const availableH = Math.max(190, H - bottomReserve - topReserve);
 
-  // Horizontal span of 5 stems + open outer buds is ~440px at sc=1
   const scX = (W - (W <= 420 ? 24 : 56)) / 440;
-  // Vertical span from pond BASE up to center bloom apex is ~350px at sc=1
   const scY = (availableH - 18) / 365;
   SC = clamp(Math.min(scX, scY), 0.4, 1.15);
 
   const bloomHeight = 340 * SC;
   const extraSpace = Math.max(0, availableH - bloomHeight);
   BASE = topReserve + bloomHeight + extraSpace * 0.58;
+
+  buildStaticBackdrop();
+  buildSceneGeometry(SC);
 }
 
 computeLayout();
-window.addEventListener('resize', computeLayout);
+
+let resizeTimer;
+function onResize() {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(computeLayout, 90);
+}
+window.addEventListener('resize', onResize);
 if (window.visualViewport) {
-  window.visualViewport.addEventListener('resize', computeLayout);
+  window.visualViewport.addEventListener('resize', onResize);
 }
 
 /* ── interactive tap ripples ─────────────── */
@@ -352,12 +457,11 @@ canvas.addEventListener('pointerdown', (e) => {
   const x = e.clientX;
   const y = Math.max(e.clientY, BASE - 36 * SC);
   TAP_RIPPLES.push({ x, y, born: performance.now() });
-  if (TAP_RIPPLES.length > 14) TAP_RIPPLES.shift();
+  if (TAP_RIPPLES.length > 10) TAP_RIPPLES.shift();
 });
 
 /* ── letter reveal & toggle ──────────────── */
 const revealTimer = setTimeout(() => {
-  isLetterVisible = true;
   if (!isLetterHiddenByUser) {
     letterEl.classList.add('is-visible');
   }
@@ -366,7 +470,6 @@ const revealTimer = setTimeout(() => {
 
 toggleBtn.addEventListener('click', () => {
   clearTimeout(revealTimer);
-  isLetterVisible = true;
   isLetterHiddenByUser = !isLetterHiddenByUser;
   letterEl.classList.toggle('is-visible', !isLetterHiddenByUser);
   letterEl.classList.toggle('is-hidden', isLetterHiddenByUser);
@@ -376,85 +479,69 @@ toggleBtn.addEventListener('click', () => {
 });
 
 /* ── stars ───────────────────────────────── */
-const STARS = Array.from({ length: 180 }, () => ({
+const STAR_COUNT = window.innerWidth <= 768 ? 85 : 150;
+const STARS = Array.from({ length: STAR_COUNT }, () => ({
   x: Math.random(),
   y: Math.random() * 0.64,
-  r: Math.random() * 1.15 + 0.2,
+  r: Math.random() * 1.1 + 0.35,
   phase: Math.random() * Math.PI * 2,
-  speed: 0.018 + Math.random() * 0.032,
+  speed: 0.018 + Math.random() * 0.03,
   gold: Math.random() < 0.24
 }));
 
-function drawBg() {
-  const sky = ctx.createRadialGradient(CX, BASE * 0.52, 10, CX, BASE * 0.55, Math.max(W, H) * 0.82);
-  sky.addColorStop(0, '#2c1931');
-  sky.addColorStop(0.38, '#161224');
-  sky.addColorStop(0.72, '#090d16');
-  sky.addColorStop(1, '#03060b');
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, W, H);
-}
-
 function drawStars() {
-  for (const s of STARS) {
+  for (let i = 0; i < STARS.length; i++) {
+    const s = STARS[i];
     s.phase += s.speed;
-    const a = 0.14 + 0.5 * Math.abs(Math.sin(s.phase));
-    ctx.beginPath();
-    ctx.arc(s.x * W, s.y * BASE, s.r, 0, Math.PI * 2);
-    ctx.fillStyle = s.gold ? `rgba(255, 224, 186, ${a})` : `rgba(255, 238, 248, ${a})`;
-    ctx.fill();
+    const a = 0.16 + 0.48 * Math.abs(Math.sin(s.phase));
+    const sx = s.x * W;
+    const sy = s.y * BASE;
+    ctx.fillStyle = s.gold ? `rgba(255, 224, 186, ${a.toFixed(2)})` : `rgba(255, 238, 248, ${a.toFixed(2)})`;
+    if (s.r < 0.9) {
+      const d = s.r * 2;
+      ctx.fillRect(sx, sy, d, d);
+    } else {
+      ctx.beginPath();
+      ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
 }
 
-/* ── pond water & ripples ────────────────── */
-function drawPond(t, sc, stems, p, nowPerf) {
-  const waterTop = BASE - 40 * sc;
-  const waterGrad = ctx.createLinearGradient(0, waterTop, 0, H);
-  waterGrad.addColorStop(0, 'rgba(13, 30, 38, 0.0)');
-  waterGrad.addColorStop(0.12, 'rgba(14, 34, 42, 0.86)');
-  waterGrad.addColorStop(0.45, 'rgba(9, 25, 34, 0.96)');
-  waterGrad.addColorStop(1, 'rgba(3, 10, 16, 1)');
-  ctx.fillStyle = waterGrad;
-  ctx.fillRect(0, waterTop, W, H - waterTop);
-
-  const moonPool = ctx.createRadialGradient(CX, BASE + 10 * sc, 8, CX, BASE + 15 * sc, 280 * sc);
-  moonPool.addColorStop(0, 'rgba(244, 143, 177, 0.17)');
-  moonPool.addColorStop(0.45, 'rgba(77, 182, 172, 0.09)');
-  moonPool.addColorStop(1, 'rgba(0, 0, 0, 0)');
-  ctx.fillStyle = moonPool;
-  ctx.fillRect(0, waterTop, W, H - waterTop);
-
-  ctx.save();
-  for (let i = 0; i < 14; i++) {
-    const wy = BASE - 12 * sc + i * 15 * sc;
+/* ── pond shimmer & ripples ──────────────── */
+function drawPondMotion(t, sc, stems, p, nowPerf) {
+  const shimmerCount = IS_MOBILE ? 8 : 12;
+  ctx.lineWidth = 1.1 * sc;
+  for (let i = 0; i < shimmerCount; i++) {
+    const wy = BASE - 10 * sc + i * 18 * sc;
     if (wy > H) break;
     const wave = Math.sin(t * 0.0012 + i * 1.1) * 16 * sc;
-    const wlen = (85 + (i % 4) * 50) * sc;
+    const wlen = (80 + (i % 4) * 48) * sc;
     ctx.beginPath();
     ctx.moveTo(CX - wlen + wave, wy);
     ctx.lineTo(CX + wlen + wave, wy);
-    ctx.strokeStyle = `rgba(190, 235, 230, ${Math.max(0.01, 0.055 - i * 0.003)})`;
-    ctx.lineWidth = 1.15 * sc;
+    ctx.strokeStyle = `rgba(190, 235, 230, ${Math.max(0.012, 0.052 - i * 0.004)})`;
     ctx.stroke();
   }
-  ctx.restore();
 
   const rippleProg = seg(p, 0.02, 0.25);
   if (rippleProg > 0) {
-    stems.forEach((st, idx) => {
+    ctx.lineWidth = 1.05 * sc;
+    for (let idx = 0; idx < stems.length; idx++) {
+      const st = stems[idx];
       const rx = CX + st.bxo;
       const ry = BASE + st.byo;
-      for (let r = 0; r < 2; r++) {
+      const rings = IS_MOBILE ? 1 : 2;
+      for (let r = 0; r < rings; r++) {
         const phase = ((t * 0.00055 + idx * 0.27 + r * 0.5) % 1);
         const rad = (10 + phase * 34) * sc;
         const alpha = (1 - phase) * 0.26 * rippleProg;
         ctx.beginPath();
         ctx.ellipse(rx, ry, rad, rad * 0.28, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(186, 230, 235, ${alpha})`;
-        ctx.lineWidth = 1.1 * sc;
+        ctx.strokeStyle = `rgba(186, 230, 235, ${alpha.toFixed(3)})`;
         ctx.stroke();
       }
-    });
+    }
   }
 
   for (let i = TAP_RIPPLES.length - 1; i >= 0; i--) {
@@ -468,8 +555,8 @@ function drawPond(t, sc, stems, p, nowPerf) {
     const alpha = (1 - age) * 0.45;
     ctx.beginPath();
     ctx.ellipse(rp.x, rp.y, rad, rad * 0.3, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(255, 212, 232, ${alpha})`;
-    ctx.lineWidth = 1.35 * sc;
+    ctx.strokeStyle = `rgba(255, 212, 232, ${alpha.toFixed(3)})`;
+    ctx.lineWidth = 1.3 * sc;
     ctx.stroke();
   }
 }
@@ -486,10 +573,9 @@ function drawLilyPad(x, y, rx, cleftAngle, rot, prog) {
 
   ctx.beginPath();
   ctx.ellipse(0, rY * 0.26, rX * 1.03, rY * 1.02, 0, 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(2, 10, 14, 0.45)';
+  ctx.fillStyle = 'rgba(2, 10, 14, 0.42)';
   ctx.fill();
 
-  ctx.save();
   ctx.rotate(rot);
   ctx.beginPath();
   ctx.moveTo(0, 0);
@@ -499,25 +585,25 @@ function drawLilyPad(x, y, rx, cleftAngle, rot, prog) {
   const padGrad = ctx.createRadialGradient(-rX * 0.2, -rY * 0.2, rX * 0.08, 0, 0, rX);
   padGrad.addColorStop(0, '#4f9c73');
   padGrad.addColorStop(0.55, '#2b6b4c');
-  padGrad.addColorStop(0.92, '#1b4a34');
-  padGrad.addColorStop(1, '#123324');
+  padGrad.addColorStop(1, '#143827');
   ctx.fillStyle = padGrad;
   ctx.fill();
 
-  ctx.strokeStyle = 'rgba(154, 219, 178, 0.28)';
-  ctx.lineWidth = Math.max(0.9, rX * 0.025);
+  ctx.strokeStyle = 'rgba(154, 219, 178, 0.26)';
+  ctx.lineWidth = Math.max(0.85, rX * 0.024);
   ctx.stroke();
 
-  ctx.strokeStyle = 'rgba(180, 235, 198, 0.14)';
-  ctx.lineWidth = Math.max(0.7, rX * 0.015);
-  for (let i = 0; i < 9; i++) {
-    const a = cleftAngle + gap + 0.28 + (i / 8) * (Math.PI * 2 - gap * 2 - 0.56);
-    ctx.beginPath();
+  // Batched radial veins in a single path
+  ctx.beginPath();
+  for (let i = 0; i < 7; i++) {
+    const a = cleftAngle + gap + 0.32 + (i / 6) * (Math.PI * 2 - gap * 2 - 0.64);
     ctx.moveTo(0, 0);
-    ctx.lineTo(Math.cos(a) * rX * 0.86, Math.sin(a) * rY * 0.86);
-    ctx.stroke();
+    ctx.lineTo(Math.cos(a) * rX * 0.84, Math.sin(a) * rY * 0.84);
   }
-  ctx.restore();
+  ctx.strokeStyle = 'rgba(180, 235, 198, 0.14)';
+  ctx.lineWidth = Math.max(0.7, rX * 0.014);
+  ctx.stroke();
+
   ctx.restore();
 }
 
@@ -544,22 +630,24 @@ function drawRaisedLotusLeaf(x, y, size, prog, tilt) {
   ctx.fill();
 
   ctx.strokeStyle = 'rgba(170, 230, 195, 0.22)';
-  ctx.lineWidth = Math.max(0.9, w * 0.025);
+  ctx.lineWidth = Math.max(0.85, w * 0.024);
   ctx.stroke();
 
+  ctx.beginPath();
+  for (let i = -2; i <= 2; i++) {
+    ctx.moveTo(0, h * 0.1);
+    ctx.quadraticCurveTo(i * w * 0.18, -h * 0.35, i * w * 0.34, -h * 0.52 + Math.abs(i) * h * 0.12);
+  }
   ctx.strokeStyle = 'rgba(200, 245, 215, 0.14)';
   ctx.lineWidth = Math.max(0.7, w * 0.015);
-  for (let i = -3; i <= 3; i++) {
-    ctx.beginPath();
-    ctx.moveTo(0, h * 0.1);
-    ctx.quadraticCurveTo(i * w * 0.14, -h * 0.35, i * w * 0.27, -h * 0.55 + Math.abs(i) * h * 0.12);
-    ctx.stroke();
-  }
+  ctx.stroke();
+
   ctx.restore();
 }
 
-/* ── sparkles / fireflies ────────────────── */
-const SPARKS = Array.from({ length: 30 }, () => {
+/* ── sparkles / fireflies (sprite-accelerated, zero shadowBlur) ── */
+const SPARK_COUNT = window.innerWidth <= 768 ? 16 : 26;
+const SPARKS = Array.from({ length: SPARK_COUNT }, () => {
   const s = {};
   resetSp(s);
   s.life = Math.random() * s.max;
@@ -572,26 +660,27 @@ function resetSp(s) {
   s.vy = -0.22 - Math.random() * 0.42;
   s.life = 0;
   s.max = 0.6 + Math.random() * 0.55;
-  s.sz = 1.3 + Math.random() * 2.1;
-  s.hue = Math.random() < 0.65 ? 328 + Math.random() * 28 : 38 + Math.random() * 14;
+  s.sz = 1.4 + Math.random() * 2.0;
+  s.isPink = Math.random() < 0.65;
 }
 
 function drawSparkles(show, sc) {
   if (!show) return;
-  for (const s of SPARKS) {
+  for (let i = 0; i < SPARKS.length; i++) {
+    const s = SPARKS[i];
     s.life += 0.0085;
     if (s.life > s.max) resetSp(s);
     const a = Math.sin((s.life / s.max) * Math.PI) * show;
+    if (a <= 0.02) continue;
+
     const x = CX + s.ox * sc + Math.sin(s.life * 4) * 6 * sc;
     const y = BASE + s.oy * sc + s.vy * s.life * 52 * sc;
-    ctx.beginPath();
-    ctx.arc(x, y, s.sz * Math.max(0.7, sc), 0, Math.PI * 2);
-    ctx.fillStyle = `hsla(${s.hue}, 100%, 82%, ${a})`;
-    ctx.shadowColor = `hsla(${s.hue}, 100%, 90%, ${a})`;
-    ctx.shadowBlur = 10;
-    ctx.fill();
-    ctx.shadowBlur = 0;
+    const r = s.sz * Math.max(0.75, sc) * 5.2;
+
+    ctx.globalAlpha = a;
+    ctx.drawImage(s.isPink ? pinkGlowSprite : goldGlowSprite, x - r, y - r, r * 2, r * 2);
   }
+  ctx.globalAlpha = 1;
 }
 
 /* ── bezier helpers ──────────────────────── */
@@ -613,29 +702,33 @@ function bezAngle(x0, y0, cx1, cy1, cx2, cy2, x1, y1, t) {
 function drawStem(x0, y0, cx1, cy1, cx2, cy2, x1, y1, prog, thick, col) {
   if (prog <= 0) return;
   ctx.beginPath();
-  const steps = 48;
-  for (let i = 0; i <= steps * prog; i++) {
-    const [px, py] = bezPt(x0, y0, cx1, cy1, cx2, cy2, x1, y1, i / steps);
-    i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+  if (prog >= 0.999) {
+    ctx.moveTo(x0, y0);
+    ctx.bezierCurveTo(cx1, cy1, cx2, cy2, x1, y1);
+  } else {
+    const steps = 22;
+    const maxStep = Math.ceil(steps * prog);
+    for (let i = 0; i <= maxStep; i++) {
+      const t = Math.min(prog, i / steps);
+      const [px, py] = bezPt(x0, y0, cx1, cy1, cx2, cy2, x1, y1, t);
+      i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    }
   }
   ctx.strokeStyle = col;
   ctx.lineWidth = thick;
   ctx.lineCap = 'round';
-  ctx.shadowColor = col;
-  ctx.shadowBlur = 3;
   ctx.stroke();
-  ctx.shadowBlur = 0;
 }
 
-/* ── lotus petal & golden center ─────────── */
+/* ── lotus petal & golden center (zero shadowBlur) ── */
 function drawLotusPetal(len, wid, angle, cBase, cMid, cTip, edgeAlpha) {
   ctx.save();
   ctx.rotate(angle);
 
   const grad = ctx.createLinearGradient(0, 0, 0, -len);
   grad.addColorStop(0, cBase);
-  grad.addColorStop(0.45, cMid);
-  grad.addColorStop(0.86, cTip);
+  grad.addColorStop(0.48, cMid);
+  grad.addColorStop(0.88, cTip);
   grad.addColorStop(1, '#ffe6f0');
 
   ctx.beginPath();
@@ -646,14 +739,14 @@ function drawLotusPetal(len, wid, angle, cBase, cMid, cTip, edgeAlpha) {
   ctx.fill();
 
   ctx.strokeStyle = `rgba(255, 240, 248, ${edgeAlpha})`;
-  ctx.lineWidth = Math.max(0.7, wid * 0.045);
+  ctx.lineWidth = Math.max(0.7, wid * 0.042);
   ctx.stroke();
 
   ctx.beginPath();
   ctx.moveTo(0, -len * 0.08);
-  ctx.lineTo(0, -len * 0.9);
+  ctx.lineTo(0, -len * 0.88);
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-  ctx.lineWidth = Math.max(0.6, wid * 0.03);
+  ctx.lineWidth = Math.max(0.6, wid * 0.028);
   ctx.stroke();
 
   ctx.restore();
@@ -666,27 +759,27 @@ function drawLotusCenter(s, open) {
   ctx.save();
   ctx.scale(vis, vis);
 
-  const stamenCount = 17;
+  const stamenCount = IS_MOBILE ? 13 : 17;
+  ctx.beginPath();
+  const tips = [];
   for (let i = 0; i < stamenCount; i++) {
     const a = -0.88 + (i / (stamenCount - 1)) * 1.76;
     const len = s * (0.48 + (1 - Math.abs(a)) * 0.14);
     const tx = Math.sin(a) * len;
     const ty = -Math.cos(a) * len;
-
-    ctx.beginPath();
     ctx.moveTo(Math.sin(a) * s * 0.08, -s * 0.08);
     ctx.quadraticCurveTo(tx * 0.55, ty * 0.6, tx, ty);
-    ctx.strokeStyle = 'rgba(255, 224, 130, 0.9)';
-    ctx.lineWidth = Math.max(1.0, s * 0.026);
-    ctx.stroke();
+    tips.push([tx, ty]);
+  }
+  ctx.strokeStyle = 'rgba(255, 224, 130, 0.88)';
+  ctx.lineWidth = Math.max(1.0, s * 0.025);
+  ctx.stroke();
 
-    ctx.beginPath();
-    ctx.arc(tx, ty, Math.max(1.3, s * 0.04), 0, Math.PI * 2);
-    ctx.fillStyle = '#fff59d';
-    ctx.shadowColor = 'rgba(255, 213, 79, 0.95)';
-    ctx.shadowBlur = 7;
-    ctx.fill();
-    ctx.shadowBlur = 0;
+  // Sprite-backed glow tips (fast, zero shadowBlur)
+  const tipGlow = Math.max(4.5, s * 0.12);
+  for (let i = 0; i < tips.length; i++) {
+    const [tx, ty] = tips[i];
+    ctx.drawImage(goldGlowSprite, tx - tipGlow, ty - tipGlow, tipGlow * 2, tipGlow * 2);
   }
 
   const podGrad = ctx.createLinearGradient(0, -s * 0.38, 0, -s * 0.05);
@@ -729,8 +822,11 @@ function drawLotusFlower(x, y, size, prog, t, wob, stemAngle, isBud) {
   ctx.translate(x, y);
   ctx.rotate(rot);
 
-  ctx.shadowColor = 'rgba(255, 118, 178, 0.48)';
-  ctx.shadowBlur = 16 * prog;
+  // Soft outer lotus aura using pre-rendered sprite (replaces expensive shadowBlur)
+  const auraR = s * 1.45;
+  ctx.globalAlpha = 0.42 * prog;
+  ctx.drawImage(pinkGlowSprite, -auraR, -s * 0.55 - auraR, auraR * 2, auraR * 2);
+  ctx.globalAlpha = 1;
 
   ctx.beginPath();
   ctx.moveTo(-s * 0.14, 0);
@@ -740,91 +836,71 @@ function drawLotusFlower(x, y, size, prog, t, wob, stemAngle, isBud) {
   ctx.fill();
 
   const outerAngles = [-1.18, -0.72, 0, 0.72, 1.18];
-  outerAngles.forEach((ang, idx) => {
+  for (let idx = 0; idx < outerAngles.length; idx++) {
+    const ang = outerAngles[idx];
     const spread = ang * (0.14 + open * 0.86);
     const len = s * (idx === 2 ? 1.02 : 0.92 - Math.abs(ang) * 0.08);
-    drawLotusPetal(len, s * 0.25, spread, '#fff0f5', '#ec407a', '#ad1457', 0.34);
-  });
-
-  ctx.shadowBlur = 6;
-  ctx.shadowColor = 'rgba(18, 4, 14, 0.28)';
+    drawLotusPetal(len, s * 0.25, spread, '#fff0f5', '#ec407a', '#ad1457', 0.32);
+  }
 
   const midAngles = [-0.82, -0.38, 0.38, 0.82];
-  midAngles.forEach((ang) => {
+  for (let idx = 0; idx < midAngles.length; idx++) {
+    const ang = midAngles[idx];
     const spread = ang * (0.12 + open * 0.88);
-    drawLotusPetal(s * 0.96, s * 0.26, spread, '#fff8eb', '#f48fb1', '#d81b60', 0.42);
-  });
+    drawLotusPetal(s * 0.96, s * 0.26, spread, '#fff8eb', '#f48fb1', '#d81b60', 0.4);
+  }
 
   if (!isBud) {
     drawLotusCenter(s, open);
   }
 
   const innerAngles = isBud ? [-0.14, 0, 0.14] : [-0.46, 0, 0.46];
-  innerAngles.forEach((ang, idx) => {
+  for (let idx = 0; idx < innerAngles.length; idx++) {
+    const ang = innerAngles[idx];
     const spread = ang * (0.1 + open * 0.85);
     const len = s * (idx === 1 ? (isBud ? 0.96 : 0.48) : 0.84);
-    drawLotusPetal(len, s * (idx === 1 && !isBud ? 0.2 : 0.22), spread, '#ffffff', '#f8bbd0', '#e91e63', 0.55);
-  });
+    drawLotusPetal(len, s * (idx === 1 && !isBud ? 0.2 : 0.22), spread, '#ffffff', '#f8bbd0', '#e91e63', 0.52);
+  }
 
   ctx.restore();
 }
 
 /* ════════════════════════════════════════════
-   LOTUS POND SCENE
+   LOTUS POND SCENE LOOP
    ════════════════════════════════════════════ */
 const START = Date.now();
 const DURATION = 4200;
-
-function buildStems(sc) {
-  return [
-    { bxo: -125 * sc, byo: 6 * sc,  cp1x: -135 * sc, cp1y: -55 * sc,  cp2x: -154 * sc, cp2y: -116 * sc, tx: -172 * sc, ty: -168 * sc, fs: 23 * sc, ps: [0.08, 0.48], wob: 1.5, isBud: true },
-    { bxo: -62 * sc,  byo: 2 * sc,  cp1x: -72 * sc,  cp1y: -68 * sc,  cp2x: -92 * sc,  cp2y: -140 * sc, tx: -100 * sc, ty: -204 * sc, fs: 33 * sc, ps: [0.04, 0.43], wob: 0.7, isBud: false },
-    { bxo: 0,         byo: 0,       cp1x: -6 * sc,   cp1y: -92 * sc,  cp2x: 8 * sc,    cp2y: -180 * sc, tx: 0,         ty: -268 * sc, fs: 44 * sc, ps: [0.00, 0.39], wob: 0.0, isBud: false },
-    { bxo: 62 * sc,   byo: 3 * sc,  cp1x: 72 * sc,   cp1y: -66 * sc,  cp2x: 90 * sc,   cp2y: -134 * sc, tx: 99 * sc,   ty: -195 * sc, fs: 32 * sc, ps: [0.05, 0.44], wob: -0.7, isBud: false },
-    { bxo: 126 * sc,  byo: 7 * sc,  cp1x: 136 * sc,  cp1y: -50 * sc,  cp2x: 156 * sc,  cp2y: -110 * sc, tx: 170 * sc,  ty: -158 * sc, fs: 22 * sc, ps: [0.09, 0.49], wob: -1.4, isBud: true }
-  ];
-}
-
-function buildRaisedLeaves(sc) {
-  return [
-    { bxo: -90 * sc, byo: 10 * sc, cp1x: -116 * sc, cp1y: -40 * sc, cp2x: -144 * sc, cp2y: -82 * sc, tx: -154 * sc, ty: -112 * sc, sz: 42 * sc, tilt: -0.14, ps: [0.03, 0.40] },
-    { bxo: 88 * sc,  byo: 11 * sc, cp1x: 114 * sc,  cp1y: -38 * sc, cp2x: 138 * sc,  cp2y: -76 * sc, tx: 148 * sc,  ty: -104 * sc, sz: 38 * sc, tilt: 0.16,  ps: [0.06, 0.42] }
-  ];
-}
+const SD = '#295742';
+const SL = '#468265';
 
 function draw(nowPerf) {
+  if (document.hidden) {
+    requestAnimationFrame(draw);
+    return;
+  }
+
   const elapsed = Date.now() - START;
   const p = Math.min(elapsed / DURATION, 1);
   const t = elapsed;
 
-  ctx.clearRect(0, 0, W, H);
-  drawBg();
+  // Blit cached static sky + water base in one GPU draw call
+  ctx.drawImage(bgCanvas, 0, 0, W, H);
   drawStars();
 
   const sc = SC;
   const bx = CX;
   const by = BASE;
-  const SD = '#295742';
-  const SL = '#468265';
-  const stems = buildStems(sc);
-  const raisedLeaves = buildRaisedLeaves(sc);
 
-  drawPond(t, sc, stems, p, nowPerf || performance.now());
+  drawPondMotion(t, sc, cachedStems, p, nowPerf || performance.now());
 
-  const pads = [
-    { x: bx - 220 * sc, y: by + 8 * sc,  rx: 60 * sc, cleft: 0.4,  rot: -0.12, ps: [0.00, 0.24] },
-    { x: bx + 224 * sc, y: by + 10 * sc, rx: 58 * sc, cleft: 2.6,  rot: 0.1,   ps: [0.02, 0.26] },
-    { x: bx - 135 * sc, y: by - 10 * sc, rx: 44 * sc, cleft: -0.9, rot: 0.05,  ps: [0.04, 0.28] },
-    { x: bx + 138 * sc, y: by - 9 * sc,  rx: 42 * sc, cleft: 1.9,  rot: -0.06, ps: [0.05, 0.29] },
-    { x: bx - 295 * sc, y: by + 38 * sc, rx: 50 * sc, cleft: 0.8,  rot: 0.08,  ps: [0.06, 0.30] },
-    { x: bx + 300 * sc, y: by + 40 * sc, rx: 48 * sc, cleft: 2.1,  rot: -0.08, ps: [0.07, 0.31] }
-  ];
-  pads.forEach(pad => {
+  for (let i = 0; i < cachedPads.length; i++) {
+    const pad = cachedPads[i];
     const pp = seg(p, pad.ps[0], pad.ps[1]);
     drawLilyPad(pad.x, pad.y, pad.rx, pad.cleft, pad.rot, pp);
-  });
+  }
 
-  raisedLeaves.forEach((lf) => {
+  for (let i = 0; i < cachedRaisedLeaves.length; i++) {
+    const lf = cachedRaisedLeaves[i];
     const sx0 = bx + lf.bxo, sy0 = by + lf.byo;
     const sx1 = bx + lf.tx,  sy1 = by + lf.ty;
     const cp1x = bx + lf.cp1x, cp1y = by + lf.cp1y;
@@ -837,9 +913,10 @@ function draw(nowPerf) {
     const [lx, ly] = bezPt(sx0, sy0, cp1x, cp1y, cp2x, cp2y, sx1, sy1, Math.min(sp, 1));
     const lp = seg(p, lf.ps[1] - 0.08, lf.ps[1] + 0.14);
     drawRaisedLotusLeaf(lx, ly, lf.sz, lp, lf.tilt);
-  });
+  }
 
-  stems.forEach((st) => {
+  for (let i = 0; i < cachedStems.length; i++) {
+    const st = cachedStems[i];
     const sx0 = bx + st.bxo, sy0 = by + st.byo;
     const sx1 = bx + st.tx,  sy1 = by + st.ty;
     const cp1x = bx + st.cp1x, cp1y = by + st.cp1y;
@@ -855,7 +932,7 @@ function draw(nowPerf) {
     const fp = seg(p, st.ps[1] - 0.05, st.ps[1] + 0.28);
 
     drawLotusFlower(fx, fy, st.fs, fp, t, st.wob, angle, st.isBud);
-  });
+  }
 
   drawSparkles(seg(p, 0.34, 0.56), sc);
   requestAnimationFrame(draw);
