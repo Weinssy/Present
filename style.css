@@ -338,7 +338,7 @@ h3 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 45%;
+  object-position: center 22%;
   border-radius: 50%;
   border: 3px solid rgba(255, 255, 255, 0.9);
 }
@@ -1147,6 +1147,60 @@ h3 {
   }
 }
 
+/* ── Mobile & Touch GPU Optimization (<= 768px) ── */
+@media (max-width: 768px) {
+  .sun-rays {
+    filter: none;
+    animation: none;
+    opacity: 0.65;
+  }
+
+  .profile-wrap::before,
+  .box-glow {
+    filter: none;
+  }
+
+  .tail-wag,
+  .kelp-sway,
+  .kelp-sway-alt {
+    animation: none;
+  }
+
+  .bubble-5,
+  .bubble-6,
+  .bubble-7,
+  .bubble-8,
+  .fish-school,
+  .jelly-right {
+    display: none;
+  }
+
+  .sea-creature {
+    filter: none;
+  }
+
+  .hero-card,
+  .message-card,
+  .treasure-box,
+  .player-card,
+  .back-lotus-btn,
+  .since-pill,
+  .lightbox-backdrop {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .hero-card,
+  .message-card,
+  .treasure-box,
+  .player-card,
+  .back-lotus-btn,
+  .since-pill {
+    background: rgba(4, 28, 52, 0.78);
+    box-shadow: 0 10px 22px rgba(2, 16, 32, 0.28);
+  }
+}
+
 /* ── Mobile State (<= 600px) ── */
 @media (max-width: 600px) {
   .section {
@@ -1204,21 +1258,6 @@ h3 {
   .fish-angel,
   .shrimp-swimmer {
     opacity: 0.36;
-  }
-
-  .sea-creature {
-    filter: none;
-  }
-
-  .hero-card,
-  .message-card,
-  .treasure-box,
-  .player-card,
-  .back-lotus-btn,
-  .since-pill {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(4, 28, 52, 0.74);
   }
 
   .jelly {
